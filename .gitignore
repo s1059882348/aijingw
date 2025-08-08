@@ -3,3 +3,4 @@ public/uploads/*
 public/.user.ini
 public/.htaccess
 runtime
+vendor/
