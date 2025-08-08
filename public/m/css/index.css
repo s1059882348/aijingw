@@ -1,0 +1,11 @@
+.index_banner1{padding-bottom: 0.5rem}
+.index_banner1 img{width: 100%;}
+.index_pagination{top:4.5rem;left: 45%}
+
+.index_div1 img{width: 100%}
+
+.index_news_list{padding: 0 0.4rem;    margin-bottom: 1rem;}
+.index_news_list .p1{line-height: 1.4rem;margin-bottom: 0.3rem}
+.index_news_list .ul{background-color: #fff;margin: 0;padding-left: 0.2rem}
+.index_news_list .ul li{padding-left: 1rem;;line-height: 1.5rem;background: url(/ui/img/home_78.png) no-repeat 0 8px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.index_news_list .ul li a{color: #666;font-size: 0.7rem}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>成人体验馆加盟_实体硅胶娃娃体验店加盟多少钱_{$site.name}成人用品体验店加盟</title>
+    <meta name="description" content="{$site.name}成人体验馆是由深圳市{$site.name}智享科技有限公司倾力打造，主要提供成人用品实体店加盟，成人体验馆加盟、情趣用品代理、性用品加盟、性用品代理等创业加盟服务。公司长期专注于成人保健用品这一领域。是及研发、生产、销售和服务于一体的综合性企业。" />
+    <meta name="keywords" content="成人体验馆加盟" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+    <meta name="baidu-site-verification" content="4kobp3UVjJ" />
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content">
+            <div class="swiper-container index_banner1">
+                <div class="swiper-wrapper">
+                    {volist name='BannerList' id='BannerListV'}
+                    <div class="swiper-slide">
+                        <a href="{$BannerListV.banner_url}">
+                            <img src="{$BannerListV.banner_img}" alt="">
+                        </a>
+                    </div>
+                    {/volist}
+                </div>
+                <div class="swiper-pagination index_pagination"></div>
+            </div>
+
+            {include file="common/nav1"/}
+            <div class="index_div1">
+                <a href=""><img src="/m/img/1.jpg"/></a>
+                <a href=""><img src="/m/img/m02.jpg"/></a>
+            </div>
+            {include file="common/ly"/}
+            <div class="index_news_list">
+                <p class="p1">最新资讯<a href="{:url('m/news/news_list')}" class="fr" external>more</a></p>
+                <ul class="ul">
+                    {volist name='new2' id='new2Vo'}
+                    <li><a href="{:url('m/news/show',['id'=>$new2Vo.id])}" external>{$new2Vo.title}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+    $(function() {
+        $(document).on("pageInit", function(e, pageId, $page) {
+            new Swiper ('.swiper-container', {
+                autoplay: {
+                    disableOnInteraction: false,
+                    delay: 2500,
+                },
+                loop:true,
+                // 如果需要分页器
+                pagination: {
+                    el: '.swiper-pagination',
+                },
+            })
+        });
+    });
+</script>
+</body>
+</html>

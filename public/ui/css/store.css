@@ -1,0 +1,27 @@
+.user_right {
+    padding-left: 460px;
+    padding-top: 100px;
+    display: inline-block;
+}
+.center{margin: 50px auto;width: 1000px;min-height: 340px;border:1px solid #d9d9d9;text-align: center}
+.center .div1{width: 150px;display: inline-block;text-align: center;margin-top: 50px;padding:0 25px}
+.center .div1 h2{padding: 10px 0}
+.center .div1 img{width: 90px}
+.center .div1 a{width: 148px;display: inline-block;border:1px solid #ccc;color: #ccc;line-height: 30px;margin-top: 30px;border-radius: 4px}
+.center .div1 .span_disabled{border:1px solid #ed4040;color: #ed4040;cursor: pointer}
+.layui-form{width: 1000px}
+.layui-form-select dl{z-index: 9999999}
+.s_img{background-color: rgba(229,229,229,0.5);text-align: center;max-width: 80px;height:80px;;display: inline-block;vertical-align:middle;position: relative;margin-right: 20px;border-radius: 5px}
+.s_img:hover span{display: inline-block;}
+.s_img img{width: 100%;height: 100%;}
+.s_img span{
+    position: absolute;
+    display: none;
+    cursor: pointer;
+    z-index: 99999;
+    background-color: rgba(204,204,204,0.6);
+    width: 80px;
+    line-height: 80px;
+    font-size: 18px;
+}
+.s_img span i{font-size: 20px; color: rgba(145, 144, 144,0.7);}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>成人体验店案例分析_成人体验馆店面展示_{$site.name}成人体验馆加盟开店</title>
+    <meta name="description" content="{$site.name}成人体验馆加盟开店，涉及七大开店法宝，帮助用户选店审核，原创设计，精选商品，安全保障，双重盈利，区域保护，督导维护。为您提供一站式成人用品体验店加盟服务。" />
+    <meta name="keywords" content="成人体验馆店面" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content">
+            {include file="common/nav1"/}
+            <div id="layer-photos-demo" class="layer-photos-demo">
+                {volist name='DmzsInfo4' id='DmzsInfo4Vo'}
+                <div>
+                    <p>
+                        <a>
+                            <img layer-pid="" layer-src="{$DmzsInfo4Vo.img}" src="{$DmzsInfo4Vo.img}" alt="{$DmzsInfo4Vo.dmzs_name}">
+                        </a>
+                    </p>
+                    <p class="p2"><a href="{:url('m/index/dmzs_show',['id'=>$DmzsInfo4Vo.id])}" external>{$DmzsInfo4Vo.dmzs_name}</a></p>
+                </div>
+                {/volist}
+            </div>
+            <script>
+                //调用示例
+                var layer;
+                layui.use('layer', function(){
+                    layer = layui.layer;
+                    layer.photos({
+                        photos: '#layer-photos-demo'
+                        ,anim: 0 //0-6的选择，指定弹出图片动画类型，默认随机（请注意，3.0之前的版本用shift参数）
+                    });
+                });
+            </script>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+</script>
+
+</body>
+</html>

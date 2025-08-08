@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>支付-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <style>
+        .layui-form-item{
+            width: 90%;
+        }
+        .user_right{
+            margin-top: 20%;
+        }
+        .layui-table-page{
+            display: none;
+        }
+        .form-btn{
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <div class="user_right">
+        <form class="layui-form fukuan" action="{:url('store/user/pay')}">
+            <div class="layui-form-item">
+                <label class="layui-form-label">付款码</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="code" required id="code" lay-verify="required" placeholder="请输入4位付款码" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">消费金额</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="amount" required id="amount" lay-verify="required" placeholder="请输入消费金额" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item form-btn" >
+                <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                <button type="button" class="layui-btn"  onclick="shuaxin()">刷新记录</button>
+            </div>
+        </form>
+        <table class="layui-hide" id="list" lay-filter="list">
+        </table>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.01"></script>
+<script type="text/javascript" src="/ui/js/qrcode.min.js?v=1.01"></script>
+<script>
+    var table;
+    layui.use('table', function(){
+        table = layui.table;
+        //展示已知数据
+        table.render({
+            elem: '#list'
+            ,url:'{:url("store/money/get_list1")}'
+            ,parseData: function(res){ //res 即为原始返回的数据
+                return {
+                    "code": 0, //解析接口状态
+                    "msg": res.msg, //解析提示文本
+                    "count": 5, //解析数据长度
+                    "data": res.data //解析数据列表
+                };
+            }
+            ,cols: [[ //标题栏
+                {field: 'mobile', title: '手机号', width: '35%'}
+                ,{field: 'affect_money', title: '金额', width: '25%'}
+                ,{field: 'date', title: '时间', width: '40%'}
+            ]]
+            ,id:"listTable"
+            ,smartReloadModel:true
+            ,data: []
+            //,skin: 'line' //表格风格
+            ,even: true
+            ,page: true //是否显示分页
+            //,limits: [5, 7, 10]
+            //,limit: 5 //每页默认显示的数量
+        });
+    });
+    function shuaxin(){
+        // 表格重载
+        table.reload('listTable',{
+            url:'{:url("store/money/get_list1")}'
+        });
+    }
+
+</script>
+<script>
+    var level_zk  = 1
+    var am = /^([1-9]\d{0,9}|0)([.]?|(\.\d{1,2})?)$/;
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    $("#amount").blur(function(){
+        if(!am.test($(this).val())){
+            layer.msg('金额格式不正确',{icon:5,time:2000},function () {
+                $("#amount").val('')
+            });
+            return;
+        }
+        $("#amount_msg").text(($(this).val()*level_zk).toFixed(2));
+    });
+    var tt = false;
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.on('submit(form1)', function(data){
+            if(!am.test(data.field.amount)){
+                layer.msg('金额格式不正确',{icon:5,time:2000})
+                return false;
+            }
+            if(data.field.code==''){
+                layer.msg('验证码不能为空',{icon:5,time:2000})
+                return false;
+            }
+            if(tt){
+                layer.msg('网络较慢,请等待',{icon:5,time:2000})
+                return false;
+            }
+            tt = true;
+            $.post('{:url("store/user/pay")}',data.field,function (res) {
+                if(res.code=='1'){
+                    layer.msg(res.msg,{icon:6,time:2000},function () {
+                        location.reload()
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5,time:2000})
+                    tt = false
+                }
+            });
+            return false;
+        });
+    });
+</script>
+</body>
+</html>

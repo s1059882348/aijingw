@@ -1,0 +1,52 @@
+<style>
+    .add_address{padding: 20px 30px;width: inherit}
+    .add_address .item .layui-form-label i{color: #E33333;margin-right: 4px;vertical-align: sub}
+    .add_address .item .layui-input{border-radius: 4px}
+</style>
+<form action='{:url("store/rem/edit")}' class="layui-form add_address">
+    <input type="hidden" name="id" value="{$StoreU.id}">
+    <div class="layui-form-item item">
+        <label class="layui-form-label"><i>*</i>手机号码</label>
+        <div class="layui-input-block">
+            <input type="number" name="mobile" disabled placeholder="请填写手机号码" autocomplete="off" value="{$StoreU.guser.mobile}" class="layui-input layui-disabled">
+        </div>
+    </div>
+    <div class="layui-form-item item">
+        <label class="layui-form-label"><i>*</i>返佣比例</label>
+        <div class="layui-input-block">
+            <input type="number" name="proportion" required  lay-verify="required|number" value="{$StoreU['proportion']*100}"  placeholder="请填写返佣比例0.00-100.00" autocomplete="off" class="layui-input">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">是否授权</label>
+        <div class="layui-input-block">
+            <input type="radio" name="status" value="1" title="是" {eq name="StoreU->getData('status')" value="1"}checked{/eq}>
+            <input type="radio" name="status" value="2" title="否" {eq name="StoreU->getData('status')" value="2"}checked{/eq}>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <div class="layui-input-block">
+            <button class="layui-btn  layui-btn-normal" lay-submit lay-filter="form1">保存</button>
+        </div>
+    </div>
+</form>
+<script>
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.render();
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/rem/edit")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        layer.closeAll();
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+    });
+</script>

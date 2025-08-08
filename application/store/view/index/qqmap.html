@@ -1,0 +1,151 @@
+<div class="layui-form-item">
+    <label class="layui-form-label">地图定位</label>
+    <div class="layui-input-inline">
+        经度:<input type="text" class="layui-input w-200" readonly id="store_locx" name="store_locx"  value="{$StoreInfoRes.store_locx|default='116.397228'}" autocomplete="off" placeholder="经度">
+        纬度:<input type="text" class="layui-input w-200" readonly id="store_locy" name="store_locy"  value="{$StoreInfoRes.store_locy|default='39.909604'}" autocomplete="off" placeholder="纬度">
+        <input type="text" class="layui-input" id="place" autocomplete="off">
+        <div id="result1" class="autobox"></div>
+    </div>
+</div>
+<div class="addList clear">
+    <div class="col-md-12">
+        <div class="firstTit required spSty fl" style="margin-right: 0"></div>
+        <div class="col-md-8" style="padding-left: 0">
+            <div  id="mapContainer" style="width:80%;height:500px;"></div><!-- 地图容器 -->
+        </div>
+    </div>
+</div>
+<!--默认中心点坐标-->
+<input type="hidden" id="default_map_center_point" value="114.069672,22.522706">
+<!-- 腾讯地图sdk引入 -->
+<script charset="utf-8" src="https://map.qq.com/api/js?v=2.exp&key=WEPBZ-DETWU-JVKVZ-2BSCH-5J3TJ-JDBZL&libraries=place"></script>
+<script>
+    //地图初始化
+    $(function(){
+        mapInit();
+    });
+
+    var mapObj,geocoder,searchService,center_point;
+    var windowsArr = new Array();
+    var markericon;
+
+    //初始化地图对象，加载地图
+    function mapInit(){
+        //var lon_lat = $('#lon_lat').val();
+        var lon_lat = $('#store_locx').val()+','+$('#store_locy').val();
+        var center;
+        if(lon_lat){
+            center_point = lon_lat;
+        }else{
+            center_point = $('#default_map_center_point').val();
+        }
+        var center_point_arr = center_point.split(',');
+        center = new qq.maps.LatLng(center_point_arr[1],center_point_arr[0]);//设置中心点坐标
+        mapObj = new qq.maps.Map("mapContainer",{
+            center:  center,//地图中心点
+            zoom: 12//设置地图缩放级别
+        });
+        markericon = new qq.maps.Marker({
+            map:mapObj,
+            position:center
+        });
+
+        //点击地图获取经纬度和地址
+        qq.maps.event.addListener(mapObj, 'click', getLnglat);
+
+        //实例化自动完成
+        var ap = new qq.maps.place.Autocomplete(document.getElementById('place'));
+        var keyword = "";
+        //调用Poi检索类。用于进行本地检索、周边检索等服务。
+        searchService = new qq.maps.SearchService({
+            complete : function(results){
+                placeSearch_CallBack(results);
+            }
+        });
+        //添加监听事件
+        qq.maps.event.addListener(ap, "confirm", function(res){
+            keyword = res.value;
+            searchService.search(keyword);
+        });
+
+        //逆地址解析(经纬度到地名转换过程)
+        geocoder = new qq.maps.Geocoder({
+            complete : function(result){
+                $('#full_address').val(result.detail.address);
+            }
+        });
+    }
+
+    //鼠标点击，获取经纬度坐标
+    function getLnglat(e){
+        console.log(e)
+        var x = e.latLng.getLng().toFixed(6);
+        var y = e.latLng.getLat().toFixed(6);
+        // $('#lon_lat').val(x+','+y) ;
+        console.log(x)
+        console.log(y)
+        $('#store_locx').val(x) ;
+        $('#store_locy').val(y) ;
+//        //获取详细地址
+//        var latLng=new qq.maps.LatLng(y,x);
+//        geocoder.getAddress(latLng);
+    }
+
+    //输出关键字查询结果的回调函数
+    function placeSearch_CallBack(results) {
+        if (results.type === "CITY_LIST") {
+            searchService.setLocation(results.detail.cities[0].cityName);
+            searchService.search($('#place').val());
+            return;
+        }
+        //清空地图上的InfoWindow和Marker
+        windowsArr = [];
+        var latlngBounds = new qq.maps.LatLngBounds();
+        var poiArr = results.detail.pois;
+        var resultCount = poiArr.length;
+        for (var i = 0; i < resultCount; i++) {
+            addmarker(i, poiArr[i]);
+            latlngBounds.extend(poiArr[i].latLng);
+        }
+        mapObj.fitBounds(latlngBounds);
+    }
+
+    //添加查询结果的marker&infowindow
+    function addmarker(i, poi) {
+        var markerOption = {
+            map:mapObj,
+            icon:"http://webapi.amap.com/images/" + (i + 1) + ".png",
+            animation:qq.maps.MarkerAnimation.DROP,
+            position:poi.latLng
+        };
+        var mar = new qq.maps.Marker(markerOption);
+
+        var infoWindow = new qq.maps.InfoWindow({
+            map: mapObj,
+            content:"<h3><font color=\"#00a6ac\">  " + (i + 1) + ". " + poi.name + "</font></h3>" + TipContents( poi.address, poi.category),
+            position:poi.latLng
+        });
+        windowsArr.push(infoWindow);
+        var aa = function (e) {
+            $.each(windowsArr,function(k,v){
+                v.close();
+            });
+            infoWindow.open();
+        };
+        // console.log(mar)
+        qq.maps.event.addListener(mar, "mouseover", aa);
+        qq.maps.event.addListener(mar, "click", getLnglat); //点击时获取坐标
+    }
+
+    //infowindow显示内容
+    function TipContents(address, category) {  //窗体内容
+        if (address == "" || address == "undefined" || address == null || address == " undefined" || typeof address == "undefined") {
+            address = "暂无";
+        }
+        if (category == "" || category == "undefined" || category == null ) {
+            category = "暂无";
+        }
+        var str = "  地址：" + address + " <br />  类型：" + category;
+        return str;
+    }
+</script>

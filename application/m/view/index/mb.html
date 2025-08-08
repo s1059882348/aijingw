@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$site.name}</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/m/css/xxx.css?v=1.022" />
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content">
+            {include file="common/nav1"/}
+
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+</script>
+</body>
+</html>

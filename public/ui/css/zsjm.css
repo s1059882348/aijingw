@@ -1,0 +1,16 @@
+.zsjm_div{width: 100%;margin: auto}
+.zsjm_div img{width: 100%}
+.zjsm_foot{width: 1200px;margin: 30px auto;text-align: center}
+.zjsm_foot>div{display: inline-block}
+.zjsm_foot .div1{border:1px solid #e5e5e5;text-align: center;padding: 20px 25px;font-size: 14px;min-height: 260px;border-radius: 5px}
+.zjsm_foot .div1 .h2{padding: 10px 0;font-size: 22px;font-weight: bold}
+.zjsm_foot .div1 .input{padding: 4px 6px;font-size: 15px;border-radius: 5px;border:1px solid #e5e5e5;width: 90%;margin: 15px 0}
+.zjsm_foot .red{color: #E33333}
+.zjsm_foot .div1 .button{background-color: #E33333;color: #fff;width: 100%;line-height: 40px;font-size: 15px;font-weight: bold;border:0;border-radius: 5px;cursor: pointer;margin: 10px 0}
+.zjsm_foot .div2{text-align: left;vertical-align: top;margin-left: 80px;margin-top: 15px}
+.zjsm_foot .div2 .h2{font-size: 22px;font-weight: bold;}
+.zjsm_foot .div2 .p2{margin-top: 15px}
+.zjsm_foot .div2 .p2 span{width: 60px;display: inline-block}
+.zjsm_foot .div2 .p2 input{padding:0 6px;font-size: 15px;border:1px solid #e5e5e5;line-height: 34px;width: 250px}
+.zjsm_foot .div2 .p2 textarea{vertical-align: middle;width: 250px;height: 50px;padding: 6px;border:1px solid #e5e5e5}
+.zjsm_foot .div2 .button{background-color: #E33333;color: #fff;;line-height: 34px;font-size: 15px;width: 100px;border: 0;border-radius: 5px;cursor: pointer}

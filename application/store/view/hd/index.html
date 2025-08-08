@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>活动-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .c-0ab{
+            color: #0ab1ff;
+        }
+        .rm_div .layui-card-header{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">满减设置</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">满多少钱</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd1_mj_max" id="hd1_mj_max" value="{$StoreHd1Res.mj_max|default=''}" required  lay-verify="required" placeholder="请输入金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">线下消费满<span class="hd1_mj_max_msg c-0ab">{$StoreHd1Res.mj_max|default=''}</span>元,减<span class="hd1_mj_amonut_msg c-0ab">{$StoreHd1Res.mj_amonut|default=''}</span>元</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">减多少钱</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd1_mj_amonut" id="hd1_mj_amonut" value="{$StoreHd1Res.mj_amonut|default=''}" required  lay-verify="required" placeholder="请输入金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">线下消费满<span class="hd1_mj_max_msg c-0ab">{$StoreHd1Res.mj_max|default=''}</span>元,减<span class="hd1_mj_amonut_msg c-0ab">{$StoreHd1Res.mj_amonut|default=''}</span>元</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">开始时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd1_time1"  id="hd1_time1" class="layui-input date" value="{$StoreHd1Res['time1']?date('Y-m-d H:i:s',$StoreHd1Res['time1']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">结束时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd1_time2"  id="hd1_time2" class="layui-input date" value="{$StoreHd1Res['time2']?date('Y-m-d H:i:s',$StoreHd1Res['time2']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">启停</label>
+                <div class="layui-input-inline">
+                    <input type="checkbox" name="hd1_status" lay-skin="switch" lay-text="开启|暂停" value="0" {eq name="StoreHd1Res.status" value="0"}checked{/eq}>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">优惠券</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">优惠券名称</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd2_title" id="hd2_title" value="{$StoreHd2Res.title|default=''}" required  lay-verify="required" placeholder="请输入优惠券名称" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">总数量</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd2_num" id="hd2_num" value="{$StoreHd2Res.num|default=''}" required  lay-verify="required" placeholder="请输入总数量" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">已领数量</label>
+                <div class="layui-input-inline">
+                    <input type="number"  id="hd2_num1" value="{$StoreHd2Res.num1|default='0'}" required  lay-verify="required" disabled autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">满多少钱</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd2_amount_satisfy" id="hd2_amount_satisfy" value="{$StoreHd2Res.amount_satisfy|default=''}" required  lay-verify="required" placeholder="请输入金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">线下消费满<span class="hd2_amount_satisfy_msg c-0ab">{$StoreHd2Res.amount_satisfy|default=''}</span>元,减<span class="hd2_amount_less_msg c-0ab">{$StoreHd2Res.amount_less|default=''}</span>元</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">减多少钱</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd2_amount_less" id="hd2_amount_less" value="{$StoreHd2Res.amount_less|default=''}" required  lay-verify="required" placeholder="请输入金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">线下消费满<span class="hd2_amount_satisfy_msg c-0ab">{$StoreHd2Res.amount_satisfy|default=''}</span>元,减<span class="hd2_amount_less_msg c-0ab">{$StoreHd2Res.amount_less|default=''}</span>元</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">开始时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd2_time1"  id="hd2_time1" class="layui-input date" value="{$StoreHd2Res['time1']?date('Y-m-d H:i:s',$StoreHd2Res['time1']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">结束时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd2_time2"  id="hd2_time2" class="layui-input date" value="{$StoreHd2Res['time2']?date('Y-m-d H:i:s',$StoreHd2Res['time2']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">说明</label>
+                <div class="layui-input-inline">
+                    <textarea name="hd2_info" id="hd2_info" required lay-verify="required" placeholder="请输入说明" class="layui-textarea">{$StoreHd2Res.info|default=''}</textarea>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">启停</label>
+                <div class="layui-input-inline">
+                    <input type="checkbox" name="hd2_status" lay-skin="switch" lay-text="开启|暂停" value="0"  {eq name="StoreHd2Res.status" value="0"}checked{/eq}>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">更新or新增</label>
+                <div class="layui-input-inline">
+                    <input type="checkbox" name="hd2_is_add" lay-skin="switch" lay-text="更新|新增" value="1" checked>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form2">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">礼品活动</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">活动名称</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd3_title" id="hd3_title" value="{$StoreHd3Res.title|default=''}" required  lay-verify="required" placeholder="请输入活动名称" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">礼品名称</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd3_gift" id="hd3_gift" value="{$StoreHd3Res.gift|default=''}" required  lay-verify="required" placeholder="请输入礼品名称" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">总数量</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd3_num" id="hd3_num" value="{$StoreHd3Res.num|default=''}" required  lay-verify="required" placeholder="请输入总数量" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">已领数量</label>
+                <div class="layui-input-inline">
+                    <input type="number"  id="hd3_num1" value="{$StoreHd3Res.num1|default='0'}" required  lay-verify="required" disabled autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">消费多少可领</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="hd3_amount_satisfy" id="hd3_amount_satisfy" value="{$StoreHd3Res.amount_satisfy|default=''}" required  lay-verify="required" placeholder="请输入金额" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label">开始时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd3_time1"  id="hd3_time1" class="layui-input date" value="{$StoreHd3Res['time1']?date('Y-m-d H:i:s',$StoreHd3Res['time1']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">结束时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="hd3_time2"  id="hd3_time2" class="layui-input date" value="{$StoreHd3Res['time2']?date('Y-m-d H:i:s',$StoreHd3Res['time2']):''}" >
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">说明</label>
+                <div class="layui-input-inline">
+                    <textarea name="hd3_info" id="hd3_info" required lay-verify="required" placeholder="请输入说明" class="layui-textarea">{$StoreHd3Res.info|default=''}</textarea>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">启停</label>
+                <div class="layui-input-inline">
+                    <input type="checkbox" name="hd3_status" lay-skin="switch" lay-text="开启|暂停" value="0"  {eq name="StoreHd3Res.status" value="0"}checked{/eq}>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">更新or新增</label>
+                <div class="layui-input-inline">
+                    <input type="checkbox" name="hd3_is_add" lay-skin="switch" lay-text="更新|新增" value="1" checked>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form3">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.01"></script>
+<script>
+    $("#hd1_mj_max").blur(function(){
+        $(".hd1_mj_max_msg").text($(this).val());
+    })
+    $("#hd1_mj_amonut").blur(function(){
+        $(".hd1_mj_amonut_msg").text($(this).val());
+    })
+    $("#hd2_amount_satisfy").blur(function(){
+        $(".hd2_amount_satisfy_msg").text($(this).val());
+    })
+    $("#hd2_amount_less").blur(function(){
+        $(".hd2_amount_less_msg").text($(this).val());
+    })
+    layui.use('form', function(){
+        var form = layui.form;
+        form.render(); //更新全部
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/hd/set_hd1")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+        form.on('submit(form2)', function(data){
+            $.post('{:url("store/hd/set_hd2")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+        form.on('submit(form3)', function(data){
+            $.post('{:url("store/hd/set_hd3")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+    });
+    layui.use('laydate', function(){
+        var laydate = layui.laydate;
+        //执行一个laydate实例
+        laydate.render({
+            elem: '#hd1_time1' //指定元素
+            ,type:"datetime"
+        });
+        laydate.render({
+            elem: '#hd1_time2' //指定元素
+            ,type:"datetime"
+        });
+        laydate.render({
+            elem: '#hd2_time1' //指定元素
+            ,type:"datetime"
+        });
+        laydate.render({
+            elem: '#hd2_time2' //指定元素
+            ,type:"datetime"
+        });
+        laydate.render({
+            elem: '#hd3_time1' //指定元素
+            ,type:"datetime"
+        });
+        laydate.render({
+            elem: '#hd3_time2' //指定元素
+            ,type:"datetime"
+        });
+    });
+</script>
+</body>
+</html>

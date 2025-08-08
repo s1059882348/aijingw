@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>产品展示_{$site.name}成人体验馆加盟开店</title>
+    <meta name="keywords" content="成人体验馆店面" />
+    <meta name="description" content="{$site.name}成人体验馆加盟开店，涉及七大开店法宝，帮助用户选店审核，原创设计，精选商品，安全保障，双重盈利，区域保护，督导维护。为您提供一站式成人用品体验店加盟服务。" />
+    {include file="common/meta" /}
+    <style>
+        .product_div .product_type_div{
+            background-color: #e5e5e5;width: 100%;line-height: 50px;height: 50px
+        }
+        .product_type_div .div1{
+            width: 1200px;margin: auto
+        }
+        .product_type_div .div1 a{
+            margin-right: 20px;
+            padding: 6px 20px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .product_list{
+            width: 1200px;
+            margin:20px auto;
+            background-color: #fff;
+            min-height: 200px;
+        }
+        .product_item{
+            display: inline-block;
+            margin-bottom: 20px;
+            margin-right: 40px;
+            width: 240px;
+            border: 1px solid #EAEAEA;
+        }
+        .product_item:hover{
+            border: 1px solid #e3167b;
+        }
+        .product_item img{
+            width: 100%;
+            height: 240px;
+        }
+        .product_item p{
+            text-align: center;
+            line-height: 50px;
+            background-color: #F6F6F6;
+            font-weight: bold;
+            font-size: 17px;
+            color: #e3167b;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.dmzs_img}"/>
+</div>
+<div class="product_div">
+    <div class="product_type_div">
+        <div class="div1">
+            <a href="{:url('index/product/index')}">全部</a>
+            {volist name='ProductTypeList' id="ProductTypeVo"}
+            <a href="{:url('index/product/index',['type_id'=>$key])}">{$ProductTypeVo.type_name}</a>
+            {/volist}
+        </div>
+    </div>
+    <div class="product_list">
+        {volist name='list' id='vo'}
+            <a href="{:url('index/product/product_show',['id'=>$vo.id])}" title="{$vo.product_name}">
+                <div class="product_item">
+                    <img src="{$vo.product_img}" alt="{$vo.product_name}"  title="{$vo.product_name}"/>
+                    <p>{$vo.product_name}</p>
+                </div>
+            </a>
+        {/volist}
+    </div>
+</div>
+{include file="common/footer"/}
+
+</body>
+</html>

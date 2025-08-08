@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>成人体验店案例分析_成人体验馆店面展示_{$site.name}成人体验馆加盟开店</title>
+    <meta name="keywords" content="成人体验馆店面" />
+    <meta name="description" content="{$site.name}成人体验馆加盟开店，涉及七大开店法宝，帮助用户选店审核，原创设计，精选商品，安全保障，双重盈利，区域保护，督导维护。为您提供一站式成人用品体验店加盟服务。" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/dmzs.css?v=1.022" />
+
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.dmzs_img}"/>
+</div>
+<div class="dmzs_div">
+    <h1>加盟商体验店实拍展示</h1>
+    <div style="margin-top: 20px;">
+        <h2>体验店  Experience Store</h2>
+        <div class="banner">
+            <div class="slideBox">
+                <div class="hd">
+                    <ul>
+                        {volist name='DmzsInfo4' id='DmzsInfo4V'}
+                        <li>{$i}</li>
+                        {/volist}
+                    </ul>
+                </div>
+                <div class="bd">
+                    <ul id="layer-photos-jms">
+                        {volist name='DmzsInfo4' id='DmzsInfo4V'}
+                        <li data-url="{:url('index/index/dmzs_show',['id'=>$DmzsInfo4V.id])}">
+                            <a  target="_blank">
+                                <img src="{$DmzsInfo4V.img}" layer-src="{$DmzsInfo4V.img}"/>
+                            </a>
+                        </li>
+                        {/volist}
+                    </ul>
+                </div>
+            </div>
+            <div class="b_div2" style="cursor: pointer"><a onclick="dmzs_show()"><img src="/ui/img/tyd.gif"/></a></div>
+        </div>
+    </div>
+</div>
+{include file="common/footer"/}
+<script src="/ui/js/jquery.SuperSlide.2.1.3.source.js"></script>
+<script>
+    var index_num = 0;
+    jQuery(".slideBox").slide( { mainCell:".bd ul", effect:'fade',autoPlay:true,endFun:function (i) {
+            index_num = i
+        }});
+    function dmzs_show(){
+        self.location=$(".bd li").eq(index_num).data('url');
+    }
+    layui.use('layer', function(){
+        layui.layer.photos({
+            photos: '#layer-photos-jms'
+            ,anim: 0 //0-6的选择，指定弹出图片动画类型，默认随机（请注意，3.0之前的版本用shift参数）
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$row.dmzs_name}-{$site.name}成人体验馆加盟</title>
+    <meta name="keywords" content="{$row.keyword}" />
+    <meta name="description" content="{$row.description}" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content infinite-scroll infinite-scroll-bottom">
+            {include file="common/nav1"/}
+            <div class="news_show">
+                <p class="p1"><a href="/">首页</a>>><a href="{:url('m/index/dmzs')}" external>案例分享</a></p>
+                <h1 class="h1">{$row.dmzs_name}</h1>
+                <p class="p2">来源：{$site.name}<span><i class="layui-icon layui-icon-read"></i>{$row.click}</span></p>
+                <div class="news_content">{$row.content}</div>
+            </div>
+            <div class="news_xgxw">
+                <p class="p1">相关门店</p>
+                <ul class="ul">
+                    {volist name='DmzsInfo4' id='DmzsInfo4Vo'}
+                    <li><a href="{:url('m/index/dmzs_show',['id'=>$DmzsInfo4Vo.id])}" class="a_title" external>{$DmzsInfo4Vo.dmzs_name}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+</script>
+</body>
+</html>

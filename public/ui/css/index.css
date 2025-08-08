@@ -1,0 +1,82 @@
+body{background-color: #f5f5f5;}
+/*banner*/
+.index_banner{margin:auto;width: 100%}
+.index_banner img{width: 100%;}
+/*banner end*/
+
+.index_ls{width: 1000px;margin: auto;position: relative}
+.index_ls .div1{width: 215px;display: inline-block;position: relative;top: -28px;padding: 0 8px;cursor: pointer}
+.index_ls .div11{top: -8px;}
+.index_ls :hover.div1{
+    top: -38px;transition: 0.6s;
+}
+.index_ls .div1 .p1{line-height: 40px;background-color: #ff4200;color: #fff;letter-spacing:12px;font-size: 24px;text-align: center}
+.index_ls .div2{background-color: #fff;height: 110px;text-align: center}
+.index_ls .div2 .pp1{
+    line-height: 32px;
+    font-size: 15px;
+    font-weight: bold;}
+
+.index_news{width: 1200px;margin: 50px auto}
+.index_news .news_div1{vertical-align: top;min-height: 340px;width: 330px;display: inline-block;    padding: 0 40px;
+    border-right: 1px solid #ccc;}
+.index_news .news_div1:first-child{padding-left: 0}
+.index_news .news_div1:last-child{padding-right: 0;border: 0;float: right}
+.index_news .news_div1 .span1{font-size: 18px;font-weight: bold}
+.index_news .news_div1 .a1{float: right}
+.index_news .news_div1 .ul{padding: 15px 0 0}
+.index_news .news_div1 .ul li{overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: url(/ui/img/home_78.png) no-repeat 0 8px;
+    line-height: 30px;
+    padding-left: 24px;
+}
+.index_news .news_div1 .ul li a{}
+
+.cpzs{margin: 35px auto;width: 100%;height: 250px;}
+.cpzs img{width: 350px;height: 250px}
+.index_img1{width: 1237px;margin: 0 auto}
+.index_footer{width: 1200px;margin:30px auto}
+.index_footer .div1{margin-bottom: 20px}
+.index_footer .div1 .p1{font-size: 18px;font-weight: bold}
+.index_footer .div1 .p2{text-align: center}
+
+/*店面展示*/
+.picScroll-left{ overflow:hidden; position:relative;margin-top: 25px}
+.picScroll-left .prev,.picScroll-left  .next{    position: absolute;    left: 8px;
+    top: 75px; display:inline-block;  width:30px; height:30px; margin-right:5px;overflow:hidden;
+    cursor:pointer; background: url(/ui/img/jmqqwIco.png) -1px -377px no-repeat;}
+.picScroll-left .next{ background-position: -1px -412px; left: 1170px; }
+.picScroll-left .bd{ padding:10px 50px;   }
+.picScroll-left .bd ul{ overflow:hidden; zoom:1; }
+.picScroll-left .bd ul li{ margin:0 8px; float:left; _display:inline; overflow:hidden; text-align:center;  }
+.picScroll-left .bd ul li .pic{ text-align:center; }
+.picScroll-left .bd ul li .pic img{ width:255px; height:155px; display:block;  padding:2px; border:1px solid #ccc; }
+.picScroll-left .bd ul li .pic a:hover img{ border-color:#999;  }
+.picScroll-left .bd ul li .title{ line-height:24px;   }
+/*产品展示*/
+.index_cp1{width: 1200px;margin:30px auto}
+.index_cp1 .p1{font-size: 18px;font-weight: bold;text-align: center}
+.Product_display{ overflow:hidden; position:relative;margin-top: 25px}
+.Product_display .prev,.Product_display  .next{    position: absolute;    left: 8px;
+    top: 135px; display:inline-block;  width:30px; height:30px; margin-right:5px;overflow:hidden;
+    cursor:pointer; background: url(/ui/img/jmqqwIco.png) -1px -377px no-repeat;}
+.Product_display .next{ background-position: -1px -412px; left: 1170px; }
+.Product_display .bd{ padding:10px 50px;   }
+.Product_display .bd ul{ overflow:hidden; zoom:1; }
+.Product_display .bd ul li{ margin:0 8px; float:left; _display:inline; overflow:hidden; text-align:center;  }
+.Product_display .bd ul li .pic{ text-align:center; }
+.Product_display .bd ul li .pic img{ width:200px; height:300px; display:block;  padding:2px; border:1px solid #ccc; }
+.Product_display .bd ul li .pic a:hover img{ border-color:#999;  }
+.Product_display .bd ul li .title{ line-height:24px;   }
+
+
+.index_footer .yqlj{margin-top: 20px}
+.index_footer .yqlj li{display: inline-block}
+.index_footer .yqlj li a{color: #666}
+
+/* 最新加盟 */
+.zxjm{ overflow:hidden; position:relative; }
+.zxjm .bd{padding: 20px 0}
+.zxjm .bd ul li span{width: 86px;display: inline-block}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>123</title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+    <meta name="baidu-site-verification" content="4kobp3UVjJ" />
+    <style>
+        .page{
+            display: inherit;
+        }
+        .ly_01{
+            background: url('/m/img/luodi/yd_01_02.jpg?=v=1.02');background-size: 100%;min-height: 100px;
+        }
+        .ly_01 .ly_div1{
+            width: 90%;border-radius: 5px;background-color: #D3067E;padding: 25px 20px 15px;margin: auto;
+            border: 2px solid #120938;
+        }
+        .ly_div1 .input_div1{
+            border:1px solid #ccc;border-radius: 4px;background-color: #efefef;margin-bottom: 10px;line-height: 36px;
+        }
+        .input_div1 span{
+            display: inline-block;width: 25%;text-align: center;color: #000;
+        }
+        .input_div1 input{
+            border: 0;line-height: 36px;background-color: #efefef;width: 68%;font-size: 14px;
+        }
+        .ly_div1 .ly_dd{
+            display: flex;
+        }
+        .ly_div1 .ly_dd>div{
+            flex: 1;
+            flex-direction: column;
+            text-align: center;
+        }
+        .ly_div1 .ly_dd img{
+            width: 30px;
+            height: 30px;
+        }
+        .ly_div1 .ly_dd p{
+            font-size: 13px;
+            color: #fff;
+        }
+        .ly_01 .ly_tj{
+            width: 100%;line-height: 44px;background-color: #886cd3;color: #fefdff;border-radius: 5px;margin: 10px 0;border:1px  solid #7459ba;
+        }
+        .ly_01 .ly_tj span{
+            font-weight: bold;color: #fefdff
+        }
+        #pp1{
+            position: relative;
+            top: -50px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content">
+            {include file="common/nav1"/}
+            <div class="zsjm">
+                <img src="/m/img/luodi/yd_01_01.jpg?v=1.01"/>
+                <div id="pp1"></div>
+                <div class="ly_01">
+                    <div class="ly_div1">
+                        <div class="input_div1">
+                            <span>姓名</span>
+                            <input type="text" id="name1" placeholder="请输入您的姓名"/>
+                        </div>
+                        <div class="input_div1">
+                            <span>电话</span>
+                            <input type="text" id="tel1" placeholder="请输入电话号码"/>
+                        </div>
+
+                        <div class="ly_dd">
+                            <div>
+                                <p><img src="/m/img/luodi/lb.png"/></p>
+                                <p>赠8888大礼包</p>
+                            </div>
+                            <div >
+                                <p><img src="/m/img/luodi/zl.png"/></p>
+                                <p>领内部盈利资料</p>
+                            </div>
+                            <div >
+                                <p><img src="/m/img/luodi/zd.png"/></p>
+                                <p>1对1开店指导</p>
+                            </div>
+                        </div>
+                        <button class="ly_tj"  onclick="form3()">
+                            <span>提交免费领取大礼包</span>
+                        </button>
+                    </div>
+
+                </div>
+                <img src="/m/img/luodi/yd_01_03.jpg?v=1"/>
+                <img src="/m/img/yd_04.png?v=1"/>
+                <img src="/m/img/yd_06.jpg?v=1"/>
+            </div>
+            {include file="common/ly1"/}
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $(".ly_01").click(function(){
+        location.href = "#pp1";
+    })
+
+</script>
+</body>
+</html>

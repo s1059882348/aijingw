@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$row.product_name}-{$site.name}成人体验馆加盟</title>
+    <meta name="keywords" content="{$row.product_name}" />
+    <meta name="description" content="{$row.product_name}" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+    <style>
+        .news_show{
+            padding: 0;
+            position: relative;
+        }
+        .news_show img{
+            width: 100%;
+        }
+        .product_info{
+            line-height: 50px;height: 50px;width: 100%;padding: 0 20px;background-color: rgba(242,242,242,0.7);position: absolute;bottom: 0
+        }
+        .product_info .product_name{
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .product_info .chan_btn{
+            background-color: #F1C057;color: #A46D37;border: 1px solid #A46D37;border-radius: 4px;padding: 4px 5px;font-size: 13px
+        }
+        .product_info .product_type{
+            background-color: #D76BF2;color: #782F8B;border: 1px solid #782F8B
+        }
+        .product_info .product_d1{
+            float: right;
+        }
+        .news_show .back{
+            width: 40px;height: 40px;line-height: 40px;;color: #fff;position: absolute;top:12px;left: 20px;text-align: center;border-radius: 50%;background-color: #e3167b
+        }
+        .product_content{
+            padding: 0 3%;
+        }
+        .product_content p{
+            margin: 0;
+        }
+        .product_content img{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content infinite-scroll infinite-scroll-bottom">
+            {include file="common/nav1"/}
+            <div class="news_show">
+                <img src="{$row.product_img}"/>
+                <div class="product_info">
+                    <span class="product_name">{$row.product_name}</span>
+                    <span class="product_d1">
+                        <span class="chan_btn">厂</span>
+                        <span class="chan_btn product_type">体验店专用</span>
+                    </span>
+                </div>
+                <a class="back" href="javascript:history.go(-1)">
+                    <span class="icon icon-left"></span>
+                </a>
+            </div>
+            <div class="product_content">
+                {$row.content}
+            </div>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+</script>
+</body>
+</html>

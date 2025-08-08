@@ -1,0 +1,44 @@
+body{background-color: #fff;}
+.show_div{text-align: center;box-shadow: 0 8px 10px #CCC;}
+.news_list{width: 1000px;margin: 50px auto}
+.news_list .news_left{display: inline-block;width: 230px;}
+.news_list .d_left{display: inline-block;text-align: center;width: 230px;background-color: #fff;margin-bottom: 20px}
+.news_list .d_left .p1{line-height: 55px;border-top-right-radius: 10px;border-top-left-radius: 10px;background-color: #e3167b;font-size: 18px;font-weight: bold;color: #fff}
+.news_list .d_left ul{padding: 10px 20px;}
+.news_list .d_left li{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: url(/ui/img/home_78.png) no-repeat 0 8px;
+    line-height: 30px;
+    padding-left: 24px;
+}
+
+.news_list .news_right{display: inline-block;margin-left: 30px;vertical-align: top;width: 730px;float: right}
+.news_list .news_right .d_top{background-color: #e3e3e3;line-height: 48px;padding: 0 10px;margin-bottom: 20px}
+.news_list .news_right .d_top h1{font-size: 15px;font-weight: bold;display: inline-block}
+.news_list .news_right .d_top span{float: right;}
+.news_list .news_right .ul{padding: 0 20px}
+.news_list .news_right .ul li{padding: 20px 0;border-bottom: 1px solid #e5e5e5}
+.news_list .news_right .ul li>div{display: inline-block;vertical-align: top}
+.news_list .news_right .ul li .div1{width: 70px}
+.news_list .news_right .ul li .div1 b{font-size: 18px;line-height: 26px;}
+.news_list .news_right .ul li .div1 .p1{
+    color: #fff;
+    background: #333;
+    line-height: 22px;
+    text-align: center;
+}
+.news_list .news_right .ul li .div1 .p2{
+    font-size: 18px;
+    line-height: 26px;
+    text-align: center;
+}
+.news_list .news_right .ul li .div2{float: right;width: 580px}
+.news_list .news_right .ul li .div2 .title{color: #000;font-size: 15px;font-weight: bold;margin-bottom: 6px}
+.news_list .news_right .ul li .div2 .title i{margin-right: 6px}
+.news_list .news_right .ul li .div2 .content{color: #666}
+.pagination li{display: inline-block}
+
+.pre{margin-top: 50px;}
+.next a,.pre a{color: #6f9cef;}

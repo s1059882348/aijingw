@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>成人体验店加盟_实体硅胶娃娃体验馆加盟费_成人情趣用品体验店加盟</title>
+    <meta name="keywords" content="成人体验店加盟" />
+    <meta name="description" content="{$site.name}成人体验店面向全国用户加盟，提供成人情趣用品实体店加盟，成人体验馆加盟、情趣用品代理、性用品加盟、性用品代理等创业加盟服务。" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/zsjm.css?v=1.024" />
+
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="zsjm_div">
+    <div style="background: url('/ui/img/tyg_01.jpg?v=1.1') no-repeat center;height:602px"></div>
+    <div style="background: url('/ui/img/tyg_02.jpg?v=1.1') no-repeat center;height:657px"></div>
+    <div style="background: url('/ui/img/tyg_03.jpg?v=1.1') no-repeat center;height:707px"></div>
+    <div style="background: url('/ui/img/tyg_04.jpg?v=1.1') no-repeat center;height:820px"></div>
+    <div style="background: url('/ui/img/tyg_05.jpg?v=1.1') no-repeat center;height:704px"></div>
+</div>
+<div class="zjsm_foot">
+    <div class="div1">
+        <h2 class="h2">免费电话回访</h2>
+        <p>无需任何话费，立即免费沟通</p>
+        <p>请在下面输入您自己的手机号码</p>
+        <p>
+            <input type="number" id="mobile" placeholder="输入您自己的手机号码" class="input"/>
+        </p>
+        <button class="button" onclick="form1()">与企业免费通话</button>
+        <p>已有<span class="red">2334</span>位用户与企业取得联系</p>
+    </div>
+    <div class="div2">
+        <h2 class="h2">你对此项目感兴趣？</h2>
+        <h2 class="h2"><span class="red">请留言</span>获取更多的加盟资料!</h2>
+        <p class="p2">
+            <span>姓名</span>
+            <input type="text" id="name" placeholder="请输入真实姓名" class="input"/>
+        </p>
+        <p class="p2">
+            <span>手机号</span>
+            <input type="text" id="tel" placeholder="请输入手机号码" class="input"/>
+        </p>
+        <p class="p2">
+            <span>留言</span>
+            <textarea id="content" placeholder="我想详细了解加盟费用，请与我联系！"></textarea>
+        </p>
+        <p class="p2">
+            <span></span>
+            <button class="button"  onclick="form2()">提交留言</button>
+        </p>
+    </div>
+</div>
+{include file="common/footer"/}
+<script>
+    // var clientWidth=document.body.clientWidth;
+    // if(clientWidth<1920){
+    //     $(".zsjm_div img").css('width',clientWidth+"px");
+    // }
+    // $(window).resize(function() {
+    //     clientWidth=document.body.clientWidth;
+    //     if(clientWidth<1920){
+    //         $(".zsjm_div img").css('width',clientWidth+"px");
+    //     }
+    // });
+</script>
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    var t=false;
+    function form1() {
+        if(t){
+            layer.msg('网络卡，请稍等',{icon:5,time:1500});
+            return false;
+        }
+        t=true;
+        var tel = $("#mobile").val();
+        $.post('/liuyan/add.html',{tel:tel},function (r) {
+            if(r.code=='1'){
+                layer.msg(r.msg,{icon:6,time:1500});
+            }else{
+                layer.msg(r.msg,{icon:5,time:1500});
+            }
+            t=false;
+        })
+    }
+    function form2() {
+        if(t){
+            layer.msg('网络卡，请稍等',{icon:5,time:1500});
+            return false;
+        }
+        t=true;
+        var name = $("#name").val();
+        var tel = $("#tel").val();
+        var content = $("#content").val();
+        $.post('/liuyan/add.html',{name:name,tel:tel,content:content},function (r) {
+            if(r.code=='1'){
+                layer.msg(r.msg,{icon:6,time:1500});
+            }else{
+                layer.msg(r.msg,{icon:5,time:1500});
+            }
+            t=false;
+        })
+    }
+</script>
+</body>
+</html>

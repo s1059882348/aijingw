@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>{$info.title}-{$site.name}成人体验馆加盟</title>
+    <meta name="keywords" content="{$info.seo_keyword}" />
+    <meta name="description" content="{$info.seo_content|strip_tags|mb_substr=###,0,88,'utf-8'}" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/news.css?v=1.025" />
+    <style>
+        .news_content img{width: 600px;height: auto;text-align: center}
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.news_img}"/>
+</div>
+<div class="news_list">
+    <div class="news_left">
+        <div class="d_left">
+            <p class="p1">最新文章</p>
+            <ul>
+                {volist name='newList' id='newListVo'}
+                <li><a href="{:url('index/news/show',['id'=>$newListVo.id])}">{$newListVo.title}</a></li>
+                {/volist}
+            </ul>
+        </div>
+        <div class="d_left">
+            <p class="p1">热点文章</p>
+            <ul>
+                {volist name='clickList' id='clickListVo'}
+                <li><a href="{:url('index/news/show',['id'=>$clickListVo.id])}">{$clickListVo.title}</a></li>
+                {/volist}
+            </ul>
+        </div>
+    </div>
+    <div class="news_right">
+        <div class="d_top">
+            <h1>{$SeoKind1.name}</h1>
+            <span>
+                <a href="/">首页</a>
+                <i class="layui-icon layui-icon-right"></i>
+                <a href="{:url('index/news/news_list',['type'=>$SeoKind1['name_jc']])}">{$SeoKind1.name}</a>
+            </span>
+        </div>
+        <div class="news_content">
+            <p style="text-align: center;margin-bottom: 10px">{$info.title}</p>
+            <p style="text-align: center;margin-bottom: 10px">
+                <span>浏览量:{$info['seo_click']+$info['id']+324}</span>
+                <span style="margin-left: 10px">时间:{$info.create_time|date="Y-m-d H:i",###}</span>
+            </p>
+            {$info.seo_content}
+        </div>
+        <div>
+            {empty name='lastInfo'}
+            <div class="pre">已是最后一篇</div>
+            {else/}
+            <div class="pre">上一篇：<a href="{:url('index/news/show',['id'=>$lastInfo['id']])}" target="blank">{$lastInfo.title}</a></div>
+            {/empty}
+            {empty name='nextInfo'}
+            <div class="next">已是最新一篇</div>
+            {else/}
+            <div class="next">下一篇：<a href="{:url('index/news/show',['id'=>$nextInfo['id']])}" target="blank">{$nextInfo.title}</a></div>
+            {/empty}
+        </div>
+    </div>
+    <div style="clear: both"></div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

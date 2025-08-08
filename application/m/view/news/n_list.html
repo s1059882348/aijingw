@@ -1,0 +1,6 @@
+{volist name='list' id='vo'}
+<li>
+    <p><a href="{:url('m/news/show',['id'=>$vo.id])}" class="a_title" external>{$vo.title}</a></p>
+    <p><span>发布时间：{$vo.create_time|date='Y-m-d H:i',###}</span></p>
+</li>
+{/volist}

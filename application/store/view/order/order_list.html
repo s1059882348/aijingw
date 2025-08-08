@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>租赁订单-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <!--<link rel="stylesheet" href="/ui/css/goods.css">-->
+    <style>
+        .user_right {
+            padding-left: 460px;
+            padding-top: 100px;
+            display: inline-block;
+        }
+
+        .tiaojian .tj_div1{
+            display: inline-block;margin-right: 20px;
+        }
+        .tiaojian .tj_div1 div{
+            display: inline-block;
+        }
+        .tiaojian .tj_div1 .date{
+            width: 100px;
+        }
+        .tiaojian .tj_btn{
+            padding: 6px 20px;
+            background-color: #0ab1ff;
+            border: 0;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="tiaojian layui-form" action="" method="post" style="display: flex;">
+            <div style="width:100px;">
+                <select name="keyword_type" id="keyword_type" lay-filter="demo">
+                    <option value="1" {if $request_data.keyword_type == 1}selected{/if} >下单时间</option>
+                    <option value="2" {if $request_data.keyword_type == 2}selected{/if} >订单号</option>
+                    <option value="3" {if $request_data.keyword_type == 3}selected{/if} >手机号</option>
+                </select>
+            </div>
+            <div class="tj_div1 keyword_type_time"  {if $request_data.keyword_type != 1}style="display:none;"{/if} >
+                <span>时间：</span>
+                <div>
+                    <input type="text" name="time1" class="layui-input date" value="{$request_data.time1|default=''}" id="time1">
+                </div>
+                <span>至</span>
+                <div>
+                    <input type="text" name="time2" class="layui-input date" value="{$request_data.time2|default=''}" id="time2">
+                </div>
+            </div>
+            <div class="keyword_type_keyword" {if $request_data.keyword_type == 1}hidden{/if} style="width:200px;"  >
+                <input type="text" name="keyword" value="{$request_data.keyword|default=''}" class="layui-input">
+            </div>
+            <div style="width:150px;">
+                <select name="status"  class="form-control">
+                    <option value="-1" {if $request_data.status == -1}selected{/if} >全部</option>
+                    {foreach $order_status as $ke=>$vo}
+                    <option value="{$ke}" {if $request_data.status == $ke}selected{/if} >{$vo}</option>
+                    {/foreach}
+                </select>
+            </div>
+
+            <button class="tj_btn" id="tj_btn" type="submit">提交</button>
+        </form>
+        <table class="layui-hide" id="list" lay-filter="list"></table>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/html" id="operation">
+    <div class="layui-btn-container">
+        {{#  if(d.status === 1){ }}
+        <a class="layui-btn layui-btn-sm" href="{:url('store/order/edit')}?id={{d.lease_order_id}}">审核发货</a>
+        {{#  }else if(d.status === 2){ }}
+        <a class="layui-btn layui-btn-sm" href="{:url('store/order/edit')}?id={{d.lease_order_id}}">确认租赁时间</a>
+        {{#  }else if(d.status === 4 || d.status === 5 || d.status === 6){ }}
+        <a class="layui-btn layui-btn-sm" href="{:url('store/order/edit')}?id={{d.lease_order_id}}">确认归还</a>
+        {{#  }else{ }}
+        <a class="layui-btn layui-btn-sm" href="{:url('store/order/edit')}?id={{d.lease_order_id}}">查看订单详情</a>
+        {{#  } }}
+    </div>
+</script>
+<!--3不通过 4使用中 5提交归还-待审核 6已逾期-待归还 10已完成 20废单-->
+<script>
+    layui.use('table', function(){
+        var table = layui.table;
+        //展示已知数据
+        table.render({
+            elem: '#list'
+            ,url:'{:url("store/order/get_list")}?keyword_type={$request_data.keyword_type|default=1}&time1={$request_data.time1|default=""}'+
+            '&time2={$request_data.time2|default=""}&keyword={$request_data.keyword|default=""}&status={$request_data.status|default=-1}'
+            ,parseData: function(res){ //res 即为原始返回的数据
+                return {
+                    "code": 0, //解析接口状态
+                    "msg": res.msg, //解析提示文本
+                    "count": res.data.total, //解析数据长度
+                    "data": res.data.data //解析数据列表
+                };
+            }
+            ,cols: [[ //标题栏
+                {field: 'lease_order_id', title: 'ID', width: 80}
+                ,{field: 'order_num', title: '订单号', width: 220}
+                ,{field: 'status_name', title: '订单状态', width: 150}
+                ,{field: 'username', title: '手机号', width: 140}
+                ,{field: 'create_time_date', title: '下单时间', width: 160}
+                ,{field: 'lease_amount', title: '订单金额', width: 100}
+                ,{field: 'operation', title: '操作', templet: '#operation'}
+            ]]
+            ,data: []
+            //,skin: 'line' //表格风格
+            ,page: true //是否显示分页
+            //,limits: [5, 7, 10]
+            //,limit: 5 //每页默认显示的数量
+        });
+    });
+    layui.use(['layer', 'jquery', 'form'], function () {
+        var layer = layui.layer,
+                $ = layui.jquery,
+                form = layui.form;
+
+        form.on('select(demo)', function(data){
+            if(data.value == 1){
+                $('.keyword_type_time').show();
+                $('.keyword_type_keyword').hide();
+            }else{
+                $('.keyword_type_time').hide();
+                $('.keyword_type_keyword').show();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

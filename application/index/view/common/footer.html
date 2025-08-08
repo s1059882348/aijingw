@@ -1,0 +1,66 @@
+<div class="footer">
+    <div class="div1">
+        <div class="dd1">
+            <img src="{$site.logo1}"/>
+        </div>
+        <div class="dd2">
+            <ul class="ul">
+                <li><a href="/" rel="nofollow">首页</a></li>
+                <li><a href="{:url('index/gy/show',['type'=>'gywm'])}" rel="nofollow">关于我们</a></li>
+                <li><a href="{:url('index/index/dmzs')}" rel="nofollow">案例分享</a></li>
+                <li><a href="{:url('index/news/news_list')}" rel="nofollow">新闻资讯</a></li>
+                <li><a href="{:url('index/index/zsjm')}" rel="nofollow">招商加盟</a></li>
+                <li><a href="{:url('index/gy/show',['type'=>'lxwm'])}" rel="nofollow">联系我们</a></li>
+            </ul>
+            <p class="p1">公司：{$site.company} 客服热线：{$site.kftel}</p>
+        </div>
+    </div>
+    <p>Copyright © 2018-2020 {$site.company} 备案号：<a href="https://beian.miit.gov.cn" rel="nofollow" style="color:#999">{$site.beian}</a></p>
+</div>
+{include file="common/script" /}
+<div class="zsjm_xf">
+    <div class="zsjm_xf_d1">
+        <div class="zsjm_xf_dd1">
+            <div class="zsjm_xf_dd1_d1">最低2万元开店 年回报<span >70万</span> 限时加盟优惠火热报名中</div>
+            <div class="zsjm_xf_dd1_d2">
+                <input type="text" id="name_xfc" placeholder="请输入您的称呼" class="input"/>
+                <input type="text" id="mobile_xfc" placeholder="请输入您的手机号"/>
+            </div>
+        </div>
+        <div class="zsjm_xf_dd2">
+            <button onclick="xfc_form()">立即提交</button>
+        </div>
+    </div>
+</div>
+<script>
+    $(window).bind("scroll", function(){
+        var scrollBottom = document.documentElement.scrollHeight - document.documentElement.scrollTop - document.documentElement.clientHeight;
+        if(scrollBottom<150){
+            $('.zsjm_xf').fadeOut();
+        }else{
+            $('.zsjm_xf').fadeIn();
+        }
+    });
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    var txfc=false;
+    function xfc_form() {
+        if(txfc){
+            layer.msg('网络卡，请稍等',{icon:5,time:1500});
+            return false;
+        }
+        txfc=true;
+        var name = $("#name_xfc").val();
+        var tel = $("#mobile_xfc").val();
+        $.post('/liuyan/add.html',{name:name,tel:tel},function (r) {
+            if(r.code=='1'){
+                layer.msg(r.msg,{icon:6,time:2500});
+            }else{
+                layer.msg(r.msg,{icon:5,time:2500});
+            }
+            txfc=false;
+        })
+    }
+</script>

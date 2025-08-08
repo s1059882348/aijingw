@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>成人体验馆加盟_实体硅胶娃娃体验馆加盟_成人体验店加盟-{$site.name}</title>
+    <meta name="keywords" content="成人体验馆加盟" />
+    <meta name="description" content="{$site.name}成人体验馆是由深圳市{$site.name}智享科技有限公司倾力打造，主要提供成人用品实体店加盟，成人体验馆加盟、情趣用品代理、性用品加盟、性用品代理等创业加盟服务。公司长期专注于成人保健用品这一领域。是及研发、生产、销售和服务于一体的综合性企业。" />
+    {include file="common/meta" /}
+    <meta name="baidu-site-verification" content="c1ufMThtrB" />
+    <meta name="360-site-verification" content="6cd1429170b9a2c06484a55b76195791" />
+    <link rel="stylesheet" href="/ui/css/index.css?v=1.0295" />
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="index_banner">
+    <div class="layui-carousel index_banner" id="index_banner">
+        <div carousel-item>
+            {volist name='BannerList' id='BannerListV'}
+            <div><a href="{$BannerListV.banner_url}"><img src="{$BannerListV.banner_img}"/></a></div>
+            {/volist}
+        </div>
+    </div>
+</div>
+<div class="index_ls" >
+    <div class="div1">
+        <p class="p1">实体连锁</p>
+        <div class="div2">
+            <p class="pp1">加盟店遍布全国</p>
+            <p class="pp1">7大加盟核心优势</p>
+            <p class="pp1">助你创业无忧</p>
+        </div>
+    </div>
+    <div class="div1 div11">
+        <p class="p1">工厂直销</p>
+        <div class="div2">
+            <p class="pp1">独立品牌资质齐全</p>
+            <p class="pp1">专业的管理经验</p>
+            <p class="pp1">完善的培训和售后机制</p>
+        </div>
+    </div>
+    <div class="div1 div11">
+        <p class="p1">盈利模式</p>
+        <div class="div2">
+            <p class="pp1">线下体验线上购买</p>
+            <p class="pp1">独特的分销系统</p>
+            <p class="pp1">一次加盟终身受益</p>
+        </div>
+    </div>
+    <div class="div1">
+        <p class="p1">产品新颖</p>
+        <div class="div2">
+            <p class="pp1">丰富的产品种类</p>
+            <p class="pp1">提升体验新鲜感</p>
+            <p class="pp1">锁定长期客源</p>
+        </div>
+    </div>
+</div>
+<div class="index_cp1">
+    <div class="div1">
+        <p class="p1">产品展示</p>
+        <div class="Product_display">
+            <div class="bd">
+                <ul class="picList" id="layer-photos-cpzs">
+                    {volist name='BannerList5' id='BannerList5V'}
+                    <li>
+                        <div class="pic">
+                            <a  target="_blank">
+                                <img src="{$BannerList5V.banner_img}"  layer-src="{$BannerList5V.banner_img}" />
+                            </a>
+                        </div>
+                    </li>
+                    {/volist}
+                </ul>
+            </div>
+            <a class="next"></a>
+            <a class="prev"></a>
+        </div>
+    </div>
+</div>
+<div class="index_news">
+    <div class="news_div1">
+        <div>
+            <span class="span1">最新加盟</span>
+        </div>
+
+        <div class="zxjm">
+            <div class="bd">
+                <ul class="ul infoList">
+                    {volist name='lb_list' id='lb_listVo'}
+                    <li>{$lb_listVo}</li>
+                    {/volist}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="news_div1">
+        <div>
+            <span class="span1">新闻资讯</span>
+            <a href="{:url('index/news/news_list')}" class="a1" rel="nofollow">more</a>
+        </div>
+        <ul class="ul">
+            {volist name='new2' id='new2Vo'}
+            <li><a href="{:url('index/news/show',['id'=>$new2Vo.id])}">{$new2Vo.title}</a></li>
+            {/volist}
+        </ul>
+    </div>
+    <div class="news_div1">
+        <div>
+            <span class="span1">案例分享</span>
+            <a href="{:url('index/index/dmzs')}" class="a1"  rel="nofollow">more</a>
+        </div>
+        <div class="layui-carousel cpzs" id="cpzs">
+            <div carousel-item>
+                {volist name='BannerList3' id='BannerList3V'}
+                <div><a href="{:url('index/index/dmzs')}"><img src="{$BannerList3V.banner_img}"/></a></div>
+                {/volist}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="index_img1" style="display: none">
+    <img src="{$site.index_img1}"/>
+</div>
+<div class="index_footer">
+    <div class="div1">
+        <p class="p1">加盟流程</p>
+        <p class="p2"><img src="/ui/img/img-process.png"/></p>
+    </div>
+    <div class="div1">
+        <p class="p1">加盟商体验店实拍展示</p>
+        <div class="picScroll-left">
+            <div class="bd">
+                <ul class="picList"  id="layer-photos-jms">
+                    {volist name='DmzsInfo4' id='DmzsInfo4V'}
+                    <li>
+                        <div class="pic">
+                            <a target="_blank">
+                                <img src="{$DmzsInfo4V.img}"  layer-src="{$DmzsInfo4V.img}"/>
+                            </a>
+                        </div>
+                    </li>
+                    {/volist}
+                </ul>
+            </div>
+            <a class="next"></a>
+            <a class="prev"></a>
+        </div>
+    </div>
+
+    <div class="div1">
+        <p class="p1">友情链接</p>
+        <ul class="yqlj">
+            {volist name='Linklist' id='LinklistVo'}
+            <li><a href="{$LinklistVo.href}" rel="nofollow">{$LinklistVo.name}</a></li>
+            {/volist}
+        </ul>
+    </div>
+</div>
+
+{include file="common/footer"/}
+<script src="/ui/js/jquery.SuperSlide.2.1.3.source.js"></script>
+<script>
+    //&click
+    jQuery(".picScroll-left").slide({titCell:".hd ul",mainCell:".bd ul",autoPage:true,effect:"left",autoPlay:true,vis:4});
+    jQuery(".Product_display").slide({titCell:".hd ul",mainCell:".bd ul",autoPage:true,effect:"left",autoPlay:true,vis:5});
+    jQuery(".zxjm").slide( { mainCell:".bd ul",autoPlay:true,effect:'topMarquee',vis:10,interTime:50});
+    layui.use('carousel', function(){
+        var carousel = layui.carousel;
+        //建造实例
+        carousel.render({
+            elem: '#index_banner'
+            ,width: '1200px' //设置容器宽度
+            ,height: '367px' //设置容器宽度
+            ,anim: 'fade' //切换动画方式
+            //,interval: '1800' //自动切换的时间间隔，单位：ms（毫秒）
+        });
+    });
+    layui.use('carousel', function(){
+        //建造实例
+        layui.carousel.render({
+            elem: '#cpzs'
+            ,width: '350px' //设置容器宽度
+            ,height: '250px' //设置容器宽度
+            ,anim: 'fade' //切换动画方式
+            //,interval: '1800' //自动切换的时间间隔，单位：ms（毫秒）
+        });
+    });
+    layui.use('layer', function(){
+        layui.layer.photos({
+            photos: '#layer-photos-cpzs'
+            ,anim: 0 //0-6的选择，指定弹出图片动画类型，默认随机（请注意，3.0之前的版本用shift参数）
+        });
+        layui.layer.photos({
+            photos: '#layer-photos-jms'
+            ,anim: 0 //0-6的选择，指定弹出图片动画类型，默认随机（请注意，3.0之前的版本用shift参数）
+        });
+    });
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>提现-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .c-0ab{
+            color: #0ab1ff;
+        }
+        .rm_div .layui-card-header{
+            margin-bottom: 10px;
+        }
+        .layui-form-item .layui-input-inline{
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">提现</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">账户余额</label>
+                <div class="layui-input-inline">
+                    <input type="text"  value="{$StoreMoneyRes.money}" disabled  autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">银行卡信息</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$StoreBankRes.bank_name} {$StoreBankRes.bank_num} {$bank_type_arr[$StoreBankRes['bank_type']]}" disabled  autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">提现金额</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="money" id="money" value="" required  lay-verify="required" placeholder="请输入提现金额" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+        <table class="layui-hide" id="list" lay-filter="list"></table>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+
+<script>
+    layui.use('table', function(){
+        var table = layui.table;
+        //展示已知数据
+        table.render({
+            elem: '#list'
+            ,url:'{:url("store/bank/get_withdrawal_list")}'
+            ,parseData: function(res){ //res 即为原始返回的数据
+                return {
+                    "code": 0, //解析接口状态
+                    "msg": res.msg, //解析提示文本
+                    "count": res.data.total, //解析数据长度
+                    "data": res.data.list //解析数据列表
+                };
+            }
+            ,cols: [[ //标题栏
+                {field: 'money', title: '金额', width: '15%'},
+                {field: 'bank_name', title: '提现信息', width: '35%'},
+                {field: 'status', title: '状态', width: '15%'}
+                ,{field: 'create_time', title: '时间', width: '35%'}
+            ]]
+            ,data: []
+            //,skin: 'line' //表格风格
+            ,even: true
+            ,page: true //是否显示分页
+            //,limits: [5, 7, 10]
+            //,limit: 5 //每页默认显示的数量
+        });
+    });
+</script>
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.render();
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/bank/withdrawal")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+    });
+</script>
+</body>
+</html>

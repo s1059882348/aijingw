@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$tkd.title}</title>
+    <meta name="description" content="{$tkd.description}" />
+    <meta name="keywords" content="{$tkd.keywords}" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content infinite-scroll infinite-scroll-bottom">
+            {include file="common/nav1"/}
+            <div class="news_list">
+                <p class="p1"><a href="/">首页</a>>><a href="{:url('m/news/news_list')}">资讯</a></p>
+                <ul class="ul" id="news_list">
+                    {include file="news/n_list"/}
+                </ul>
+                <!-- 加载提示符 -->
+                <div class="infinite-scroll-preloader">
+                    <div class="preloader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+    // 加载flag
+    var loading = false;
+    // 最多可加载的条目
+    var maxItems = {$list->total()};
+    var count = $("#news_list li").length;
+    function addItems(page) {
+        $.post('',{page:page},function (r) {
+            // 添加新条目
+            $('.infinite-scroll-bottom #news_list').append(r);
+            // 重置加载flag
+            loading = false;
+            count = $("#news_list li").length;
+            if (count >= maxItems) {
+                // 加载完毕，则注销无限加载事件，以防不必要的加载
+                $.detachInfiniteScroll($('.infinite-scroll'));
+                // 删除加载提示符
+                $('.infinite-scroll-preloader').remove();
+            }
+        });
+    }
+    // 上次加载的序号
+    var lastIndex = 1;
+    // 注册'infinite'事件处理函数
+    $(document).on('infinite', '.infinite-scroll-bottom',function() {
+        // 如果正在加载，则退出
+        if (loading) return;
+        lastIndex++;
+        // 设置flag
+        loading = true;
+        // 模拟1s的加载过程
+        setTimeout(function() {
+            if (count >= maxItems) {
+                // 加载完毕，则注销无限加载事件，以防不必要的加载
+                $.detachInfiniteScroll($('.infinite-scroll'));
+                // 删除加载提示符
+                $('.infinite-scroll-preloader').remove();
+                return;
+            }
+            // 添加新条目
+            addItems(lastIndex);
+            //容器发生改变,如果是js滚动，需要刷新滚动
+            $.refreshScroller();
+        }, 1000);
+    });
+</script>
+</body>
+</html>

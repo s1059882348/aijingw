@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>用户列表-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .u_list .u_list_div1{
+            display: inline-block;margin-right: 20px;
+        }
+        .u_list .u_list_div1 div{
+            display: inline-block;
+        }
+        .u_list .u_list_div1 .date{
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <table class="layui-hide" id="list" lay-filter="list"></table>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+
+<script>
+    layui.use('table', function(){
+        var table = layui.table;
+        //展示已知数据
+        table.render({
+            elem: '#list'
+            ,url:'{:url("store/index/get_user_list")}'
+            ,parseData: function(res){ //res 即为原始返回的数据
+                return {
+                    "code": 0, //解析接口状态
+                    "msg": res.msg, //解析提示文本
+                    "count": res.data.total, //解析数据长度
+                    "data": res.data.data //解析数据列表
+                };
+            }
+            ,cols: [[ //标题栏
+                {field: 'mobile', title: '手机号'}
+                ,{field: 'money', title: '余额'}
+                ,{field: 'level', title: '会员等级'}
+                ,{field: 'date', title: '注册时间'}
+            ]]
+            ,data: []
+            //,skin: 'line' //表格风格
+            ,even: true
+            ,page: true //是否显示分页
+            //,limits: [5, 7, 10]
+            //,limit: 5 //每页默认显示的数量
+        });
+    });
+</script>
+
+</body>
+</html>

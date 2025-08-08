@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>授权推广-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .c-0ab{
+            color: #0ab1ff;
+        }
+        .rm_div .layui-card-header{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">会员折扣设置</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">普通会员折扣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="discount_rm[1]" id="discount_rm1" value="{$rmRes.discount_rm[1]}" required  lay-verify="required" placeholder="请输入折扣" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">普通会员线下消费打<span  class="discount_rm1_msg c-0ab">{$rmRes['discount_rm'][1]*10}</span>折</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">黄金会员折扣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="discount_rm[2]"  id="discount_rm2" value="{$rmRes.discount_rm[2]}" required  lay-verify="required" placeholder="请输入折扣" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">黄金会员线下消费打<span  class="discount_rm2_msg c-0ab">{$rmRes['discount_rm'][2]*10}</span>折</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">铂金会员折扣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="discount_rm[3]"  id="discount_rm3" required  value="{$rmRes.discount_rm[3]}" lay-verify="required" placeholder="请输入折扣" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">铂金会员线下消费打<span class="discount_rm3_msg c-0ab">{$rmRes['discount_rm'][3]*10}</span>折</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">钻石会员折扣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="discount_rm[4]"  id="discount_rm4" required  value="{$rmRes.discount_rm[4]}" lay-verify="required" placeholder="请输入折扣" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">钻石会员线下消费打<span class="discount_rm4_msg c-0ab">{$rmRes['discount_rm'][4]*10}</span>折</div>
+            </div>
+
+            <div class="layui-card-header">充值规则设置</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">充值黄金会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recharge_rm[2]"  id="recharge_rm2" required  value="{$rmRes.recharge_rm[2]}" lay-verify="required" placeholder="请输入充值满多少金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">充值累计满<span class="c-0ab recharge_rm2_msg">{$rmRes.recharge_rm[2]}</span>元成为黄金会员</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">充值铂金会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recharge_rm[3]"  id="recharge_rm3" required  value="{$rmRes.recharge_rm[3]}" lay-verify="required" placeholder="请输入充值满多少金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">充值累计满<span class="recharge_rm3_msg c-0ab">{$rmRes.recharge_rm[3]}</span>元成为铂金会员</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">充值钻石会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recharge_rm[4]"  id="recharge_rm4" required  value="{$rmRes.recharge_rm[4]}" lay-verify="required" placeholder="请输入充值满多少金额" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">充值累计满<span class="recharge_rm4_msg c-0ab">{$rmRes.recharge_rm[4]}</span>元成为钻石会员</div>
+            </div>
+
+            <div class="layui-card-header">推广规则设置</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">推广黄金会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recommend_rm[2]"  id="recommend_rm2" value="{$rmRes.recommend_rm[2]}" placeholder="推广多少人成为黄金会员" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">推荐<span class="recommend_rm2_msg c-0ab">{$rmRes.recommend_rm[2]}</span>人，并且充值满<span class="c-0ab recharge_rm2_msg">{$rmRes.recharge_rm[2]}</span>元推荐人获得黄金会员</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">推广铂金会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recommend_rm[3]" id="recommend_rm3" value="{$rmRes.recommend_rm[3]}" required  lay-verify="required" placeholder="推广多少人成为铂金会员" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">推荐<span class="recommend_rm3_msg c-0ab">{$rmRes.recommend_rm[3]}</span>人，并且充值满<span class="c-0ab recharge_rm2_msg">{$rmRes.recharge_rm[2]}</span>元推荐人获得铂金会员</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">推广钻石会员</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="recommend_rm[4]" id="recommend_rm4" value="{$rmRes.recommend_rm[4]}" required  lay-verify="required" placeholder="推广多少人成为钻石会员" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">推荐<span class="recommend_rm4_msg c-0ab">{$rmRes.recommend_rm[4]}</span>人，并且充值满<span class="c-0ab recharge_rm2_msg">{$rmRes.recharge_rm[2]}</span>元推荐人获得钻石会员</div>
+            </div>
+
+            <div class="layui-card-header">返佣规则设置(返佣会员等级按照推荐人等级计算)</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">普通会员返佣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="rebate_rm[1]"  id="rebate_rm1" value="{$rmRes.rebate_rm[1]}" required  lay-verify="required" placeholder="会员消费返佣给推荐人的比例" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">会员在店消费金额,返佣<span class="rebate_rm1_msg c-0ab">{$rmRes.rebate_rm[1]*100}</span>%给推荐人</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">黄金会员返佣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="rebate_rm[2]" id="rebate_rm2" value="{$rmRes.rebate_rm[2]}" required  lay-verify="required" placeholder="会员消费返佣给推荐人的比例" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">会员在店消费金额,返佣<span class="rebate_rm2_msg c-0ab">{$rmRes.rebate_rm[2]*100}</span>%给推荐人</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">铂金会员返佣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="rebate_rm[3]" id="rebate_rm3" value="{$rmRes.rebate_rm[3]}" required  lay-verify="required" placeholder="会员消费返佣给推荐人的比例" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">会员在店消费金额,返佣<span class="rebate_rm3_msg c-0ab">{$rmRes.rebate_rm[3]*100}</span>%给推荐人</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">钻石会员返佣</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="rebate_rm[4]" id="rebate_rm4" value="{$rmRes.rebate_rm[4]}" required  lay-verify="required" placeholder="会员消费返佣给推荐人的比例" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux">会员在店消费金额,返佣<span class="rebate_rm4_msg c-0ab">{$rmRes.rebate_rm[4]*100}</span>%给推荐人</div>
+            </div>
+
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    $(".rm_div input").blur(function(){
+        if($(this).attr('id').indexOf("discount_rm") >= 0 ) {
+            $("."+$(this).attr('id')+"_msg").text(($(this).val()*10).toFixed(2));
+        }else if($(this).attr('id').indexOf("rebate_rm") >= 0 ){
+            $("."+$(this).attr('id')+"_msg").text(($(this).val()*100).toFixed(2));
+        }else{
+            $("."+$(this).attr('id')+"_msg").text($(this).val());
+        }
+    })
+    $("#mobile").blur(function(){
+        if(!m.test($(this).val())){
+            $("#mobile_msg").html("<span style='color: red'>手机号格式不正确</span>");
+            return;
+        }
+        $.post('{:url("store/user/get_user_info")}',{mobile:$(this).val()},function (res) {
+            if(res.code=='1'){
+                $("#mobile_msg").html("<span style='color: blue'>"+res.data.level_name+"</span>");
+                level_zk = res.data.level_zk
+                if($("#amount").val()!=''){
+                    $("#amount_msg").text(($("#amount").val()*level_zk).toFixed(2));
+                }
+            }else{
+                $("#mobile_msg").html("<span style='color: red'>"+res.msg+"</span>");
+            }
+        })
+    })
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.render();
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/rem/rem_index")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>资金记录-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .tiaojian .tj_div1{
+            display: inline-block;margin-right: 20px;
+        }
+        .tiaojian .tj_div1 div{
+            display: inline-block;
+        }
+        .tiaojian .tj_div1 .date{
+            width: 100px;
+        }
+        .tiaojian .tj_btn{
+            padding: 6px 20px;
+            background-color: #0ab1ff;
+            border: 0;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="tiaojian" action="" method="post">
+            <div class="tj_div1">
+                <span>时间：</span>
+                <div>
+                    <input type="text" name="time1" class="layui-input date" value="{$request_data.time1|default=''}" id="time1">
+                </div>
+                <span>至</span>
+                <div>
+                    <input type="text" name="time2" class="layui-input date" value="{$request_data.time2|default=''}" id="time2">
+                </div>
+            </div>
+            <div class="tj_div1">
+                <span>消费笔数：{$StoreMoneyInfo.cid}笔</span>
+            </div>
+            <div class="tj_div1">
+                <span>消费总金额：{$StoreMoneyInfo.smoney?:'0.00'}元</span>
+            </div>
+            <button class="tj_btn" id="tj_btn" type="submit">提交</button>
+        </form>
+        <table class="layui-hide" id="list" lay-filter="list"></table>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+
+<script>
+    layui.use('table', function(){
+        var table = layui.table;
+        //展示已知数据
+        table.render({
+            elem: '#list'
+            ,url:'{:url("store/money/tj_list")}?time1={$request_data.time1|default=""}&time2={$request_data.time2|default=""}'
+            ,parseData: function(res){ //res 即为原始返回的数据
+                return {
+                    "code": 0, //解析接口状态
+                    "msg": res.msg, //解析提示文本
+                    "count": res.data.total, //解析数据长度
+                    "data": res.data.data //解析数据列表
+                };
+            }
+            ,cols: [[ //标题栏
+                {field: 'days', title: '日期'}
+                ,{field: 'id_num', title: '消费笔数'}
+                ,{field: 'money_sum1', title: '消费金额'}
+                ,{field: 'money_sum', title: '实收消费金额'}
+                ,{field: 'num5', title: '折扣次数'}
+                ,{field: 'num2', title: '优惠券次数'}
+                ,{field: 'num3', title: '满减次数'}
+                ,{field: 'num4', title: '礼品券次数'}
+            ]]
+            ,data: []
+            //,skin: 'line' //表格风格
+            ,even: true
+            ,page: true //是否显示分页
+            //,limits: [5, 7, 10]
+            //,limit: 5 //每页默认显示的数量
+        });
+    });
+</script>
+<script>
+    function show_tel(mobile,obj){
+        $(obj).text(mobile)
+    }
+    layui.use('laydate', function(){
+        var laydate = layui.laydate;
+        //执行一个laydate实例
+        laydate.render({
+            elem: '#time1' //指定元素
+        });
+        laydate.render({
+            elem: '#time2' //指定元素
+        });
+    });
+</script>
+</body>
+</html>

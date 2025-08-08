@@ -1,0 +1,16 @@
+.show_div{text-align: center;box-shadow: 0 8px 10px #CCC;}
+.dmzs_div{width: 1000px;margin:50px auto}
+.dmzs_div h1{line-height: 50px;text-align: center;background-color: #e3e3e3;color: #000;font-size: 22px;font-weight: bold}
+.dmzs_div h2{line-height: 38px;color: #000;font-size: 18px;font-weight: bold;border-bottom: 3px solid #666}
+.dmzs_div .banner{margin-top: 20px}
+.dmzs_div .banner .b_div2{display: inline-block;float: right}
+
+/*店面展示*/
+.slideBox{ width:640px; height:400px; overflow:hidden; position:relative; border:1px solid #ddd;display: inline-block}
+.slideBox .hd{ height:30px; overflow:hidden; position:absolute; right:5px; bottom:5px; z-index:1; }
+.slideBox .hd ul{ overflow:hidden; zoom:1; float:left;  }
+.slideBox .hd ul li{ float:left; margin-right:2px;  width:30px; height:30px; line-height:30px; text-align:center; background: rgba(255,255,255,0.4); cursor:pointer; }
+.slideBox .hd ul li.on{ background:#f00; color:#fff; }
+.slideBox .bd{ position:relative; height:100%; z-index:0;   }
+.slideBox .bd li{ zoom:1; vertical-align:middle; }
+.slideBox .bd img{  width:640px; height:400px; display:block;  }

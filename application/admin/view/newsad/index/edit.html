@@ -1,0 +1,50 @@
+<form id="add-form" class="form-horizontal" role="form" data-area=["900px","500px"] data-toggle="validator" method="POST" action="">
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('ad_title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-ad_title" data-rule="required" placeholder="标题" class="form-control form-control" value="{$row.ad_title}" name="row[ad_title]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-ad_img" class="control-label col-xs-12 col-sm-2">{:__('ad_img')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-ad_img" data-rule=""  placeholder="图片" class="form-control" size="50" name="row[ad_img]" type="text" value="{$row.ad_img}">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-ad_img" class="btn btn-danger plupload" data-input-id="c-ad_img" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="false" data-preview-id="p-ad_img"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-ad_img" class="btn btn-primary fachoose" data-input-id="c-ad_img" data-mimetype="image/*" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-ad_img"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-ad_img"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('ad_type')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[ad_type]',$ad_type,$row['ad_type'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('ad_type1')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[ad_type1]',$ad_type1,$row['ad_type1'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('ad_type_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-ad_type_id" data-rule="required" class="form-control form-control" value="{$row.ad_type_id}" name="row[ad_type_id]" type="number" value="0">
+        </div>
+    </div>
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
+
+

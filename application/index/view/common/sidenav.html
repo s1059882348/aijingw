@@ -1,0 +1,28 @@
+<div class="head">
+    <div class="inner-head">
+        <p>客服热线：{$site.kftel}</p>
+        <div class="both"></div>
+    </div>
+    <div class="inner-nav">
+        <div class="center">
+            <div class="logo">
+                <a href="/">
+                    <img src="{$site.logo}" alt="官网logo">
+                </a>
+            </div>
+            <div class="column">
+                <ul id="column-nav">
+                    {empty name='current'} {assign name="current" value="1" /} {/empty}
+                    <li class="{eq name='current' value='1'}current{/eq}"><a href="/">首页</a></li>
+                    <li class="{eq name='current' value='2'}current{/eq}"><a href="{:url('index/gy/show',['type'=>'gywm'])}">关于爱境</a></li>
+                    <li class="{eq name='current' value='5'}current{/eq}"><a href="{:url('index/index/zsjm')}">招商加盟</a></li>
+                    <li class="{eq name='current' value='7'}current{/eq}"><a href="{:url('index/product/index')}">产品展示</a></li>
+                    <li class="{eq name='current' value='3'}current{/eq}"><a href="{:url('index/index/dmzs')}">案例分享</a></li>
+                    <li class="{eq name='current' value='4'}current{/eq}"><a href="{:url('index/news/news_list')}">新闻资讯</a></li>
+                    <li class="{eq name='current' value='6'}current{/eq}"><a href="{:url('index/gy/show',['type'=>'lxwm'])}">联系我们</a></li>
+                </ul>
+                <div class="both"></div>
+            </div>
+        </div>
+    </div>
+</div>

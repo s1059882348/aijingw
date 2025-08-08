@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{$tkd.title}</title>
+    <meta name="description" content="{$tkd.description}" />
+    <meta name="keywords" content="{$tkd.keywords}" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content infinite-scroll infinite-scroll-bottom">
+            {include file="common/nav1"/}
+            <div class="gy">
+                <p class="p1"><a href="/">首页</a>>><a href="{:url('m/gy/show',['type'=>$SeoKind1['name_jc']])}" external>{$SeoKind1.name}</a></p>
+                <div>{$info.seo_content}</div>
+            </div>
+            <div class="news_xgxw">
+                <p class="p1">相关新闻</p>
+                <ul class="ul">
+                    {volist name='newList' id='newListVo'}
+                    <li><a href="{:url('m/news/show',['id'=>$newListVo.id])}" class="a_title" external>{$newListVo.title}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+</script>
+</body>
+</html>

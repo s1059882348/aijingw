@@ -1,0 +1,114 @@
+<style>
+    .label_dl .curr {
+        background-color: #88acee;
+        color: #fff;
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 5px;
+        margin-top: 5px;
+        cursor: pointer;
+    }
+    .label_dl .label_span {
+        display: inline-block;
+        padding: 2px 8px;
+        background-color: #eee;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+    .s{
+        border-radius: 3px;
+        color: #fff;
+        display: inline-block;
+        margin-right: 6px;
+        margin-left: 4px;
+        padding: 0 6px;
+        background-color: #f26e66;
+        font-size: 15px;
+        line-height: 24px;
+    }
+    .x{cursor: pointer;display: inline-block}
+    #keyword_div{border:1px solid #d2d6de;}
+    #keyword_input{padding-left: 6px;width: 90%;line-height: 30px;border:0;outline:none;}
+</style>
+<form id="add-form" class="form-horizontal" role="form" data-area=["900px","500px"] data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-title" data-rule="required" class="form-control form-control" name="row[title]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_keyword')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div id="keyword_div">
+                <input type="hidden" value="" data-rule="required" id="c-seo_keyword" name="row[seo_keyword]"/>
+                <div style="display: inline-block" id="keyword_s"></div>
+                <input type="text" id="keyword_input" placeholder="空格确认添加标签"/>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Type_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_select('row[type_id]', $kindgroup, '', ['class'=>'form-control', 'data-rule'=>'required'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Sort_order')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-sort_order" data-rule="required" class="form-control form-control" name="row[sort_order]" type="number" value="0">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_writer')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-seo_writer" data-rule="required" class="form-control form-control" name="row[seo_writer]" type="text" value="爱小境">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_img')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-seo_img" data-rule="required" class="form-control form-control" size="50" name="row[seo_img]" type="text">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-image" class="btn btn-danger plupload" data-input-id="c-seo_img" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="false" data-preview-id="p-image"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-image" class="btn btn-primary fachoose" data-input-id="c-seo_img" data-mimetype="image/*" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-seo_img"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-image"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Release_time')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-release_time" data-rule="required" class="form-control datetimepicker form-control" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[release_time]" type="text" value="{:date('Y-m-d H:i:s')}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Is_not')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[is_not]', ['0'=>__('Normal'), '1'=>__('Hidden')])}
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_content')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-seo_content" data-rule="required" class="form-control  form-control editor" rows="5" name="row[seo_content]" cols="50"></textarea>
+        </div>
+    </div>
+
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
+
+

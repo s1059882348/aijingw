@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>活动-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/goods.css">
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/libs/font-awesome/css/font-awesome.min.css">
+    <style>
+        .user_right {
+            padding-left: 460px;
+            padding-top: 100px;
+            display: inline-block;
+        }
+        .layui-input-block{
+            width: 650px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-form-item">
+                <label class="layui-form-label">商品名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="goods_name" id="goods_name"  placeholder="请输入商品名称" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">商品主图</label>
+                <div class="layui-input-inline">
+                    <button type="button" class="layui-btn" id="goods_imgs">
+                        <i class="layui-icon">&#xe67c;</i>上传商品主图
+                    </button>
+                    <input type="hidden" name="goods_img" id="goods_img"  placeholder="请输入商品主图" autocomplete="off" class="layui-input" >
+                </div>
+                <img src="" id="goods_img_show" style="width: 80px;"/>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">联系方式</label>
+                <div class="layui-input-block">
+                    <input type="number" name="goods_tel" id="goods_tel" value="{$Store1Res.tel}" placeholder="请输入联系方式" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁价(天)</label>
+                <div class="layui-input-block">
+                    <input type="number" name="price" id="price"  placeholder="请输入租赁价" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">挂牌价(天)</label>
+                <div class="layui-input-block">
+                    <input type="number" name="price_load" id="price_load"  placeholder="请输入挂牌价,相当于原价" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">官方售价</label>
+                <div class="layui-input-block">
+                    <input type="number" name="price_all" id="price_all"  placeholder="请输入官方售价" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">保证金</label>
+                <div class="layui-input-block">
+                    <input type="number" name="goods_deposit" id="goods_deposit"  placeholder="请输入保证金" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">规格</label>
+                <div class="layui-input-block">
+                    <dl class="fieldlist" data-listidx="0">
+                        <dd>
+                            <ins>键名</ins>
+                            <ins>键值</ins>
+                        </dd>
+                        <dd><a href="javascript:;" class="btn btn-sm btn-success btn-append"><i class="fa fa-plus"></i> 追加</a></dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">详情描述</label>
+                <div class="layui-input-block">
+                    <textarea id="content" style="display: none;"></textarea>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.01"></script>
+<script>
+    $("#price_all").blur(function(){
+        $("#goods_deposit").val(($(this).val()*0.8).toFixed(2));
+    })
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    var layedit;
+    var content;
+    layui.use('layedit', function(){
+        layedit = layui.layedit;
+        layedit.set({
+            uploadImage: {
+                url: '{:url("store/index/upload1")}' //接口url
+            }
+        });
+        content= layedit.build('content', {
+            tool: [
+                'strong' //加粗
+                ,'italic' //斜体
+                ,'underline' //下划线
+                ,'del' //删除线
+                ,'|' //分割线
+                ,'left' //左对齐
+                ,'center' //居中对齐
+                ,'right' //右对齐
+                ,'image' //插入图片
+            ],
+            height:'500px'
+        });
+    });
+    layui.use('upload', function(){
+        var upload = layui.upload;
+        //执行实例
+        upload.render({
+            elem: '#goods_imgs' //绑定元素
+            ,url: '{:url("store/index/upload")}' //上传接口
+            ,done: function(res){
+                //上传完毕回调
+                $("#goods_img_show").attr('src',res.data.url).show()
+                $("#goods_img").val(res.data.url)
+            }
+            ,error: function(){
+                //请求异常回调
+            }
+        });
+    });
+    layui.use('form', function(){
+        var form = layui.form;
+        form.render(); //更新全部
+        form.on('submit(form1)', function(data){
+            console.log(data.field);
+            if(!data.field.goods_name){
+                layer.msg('商品名称不能为空',{icon:5});
+                return false;
+            }
+            if(!data.field.goods_img){
+                layer.msg('商品主图不能为空',{icon:5});
+                return false;
+            }
+            if(!data.field.price || data.field.price<0){
+                layer.msg('租赁价不能小于0',{icon:5});
+                return false;
+            }
+            if(!data.field.price_load || data.field.price_load<0){
+                layer.msg('挂牌价不能小于0',{icon:5});
+                return false;
+            }
+            if(parseInt(data.field.price_load)<parseInt(data.field.price)){
+                layer.msg('挂牌价不能小于租赁价',{icon:5});
+                return false;
+            }
+            data.field.content = layedit.getContent(content);
+            $.post('{:url("store/goods/add")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        //window.location.href='{:url("store/goods/goods_list")}';
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+
+    });
+
+
+    $('.btn-append').click(function(){
+        var len = $('.fieldlist dd').length;
+        var now_sort = parseInt(len)-2;
+        var html= '<dd class="form-inline">' +
+                '<input type="text" name="spec_config[key][]" class="form-control" value="" size="10"> ' +
+                '<input type="text" name="spec_config[value][]" class="form-control" value=""> ' +
+                '<span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span> ' +
+//                '<span class="btn btn-sm btn-primary btn-dragsort"><i class="fa fa-arrows"></i></span>' +
+                '</dd>';
+        $(this).before(html);
+    });
+
+    $('body').on('click','.btn-remove',function(){
+        $(this).parent().remove();
+    });
+</script>
+</body>
+</html>

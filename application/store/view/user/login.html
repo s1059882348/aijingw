@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>登录-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    {notempty name='isMobile'}
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {/notempty}
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <style>
+        html,body{height: 100%}
+        body{padding: 0;margin: 0;}
+        .login{
+            width: 100%;
+            height: 100%;
+            background-color: #eee;
+            background-image: url(/mp/login.png);
+            background-repeat: no-repeat;
+            background-position: top center;
+        }
+        .login_form{
+            position: relative;
+            top: 150px;
+            margin: 0 auto;
+            width: 280px;
+            border-radius: 6px;
+            padding: 20px 15px;
+            background-color: #fff;
+        }
+        .login_form>div{margin-bottom: 15px;border-radius: 4px;border: 1px solid #d9d9d9}
+        .login_form .p1{text-align: center;padding-bottom: 15px;border-bottom: #d9d9d9 1px solid}
+        .login_form .d1{margin-top: 20px}
+        .login_form input{padding: 10px 10px;width: 230px;border: 0}
+        .login_form .d2 input{width: 160px}
+        .login_form .d2 span{width: 90px;display: inline-block;cursor: pointer}
+        .login_form button{    width: 100%;
+            background-color: #17bfff;
+            line-height: 34px;
+            border: 0;
+            border-radius: 4px;
+            color: #fff;}
+    </style>
+</head>
+<body>
+<div class="login">
+    <div class="login_form">
+        <p class="p1">账号密码登录</p>
+        <input type="hidden" name="url" id="url" value="{$url}" />
+        <div class="d1">
+            <input type="text" id="username" placeholder="账号或者手机号"/>
+        </div>
+        <div class="d2">
+            <input type="password" id="pwd" placeholder="密码"/>
+        </div>
+        <button class="to_code">登录</button>
+    </div>
+</div>
+<script type="text/javascript" src="/ui/js/tn_code.js?v=1.093"></script>
+<link rel="stylesheet" type="text/css" href="/ui/css/code.css?v=1.03" />
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script src="/ui/layer/layer.js"></script>
+<script>
+    $TN.onsuccess(function(){
+        //验证通过
+        var username = $("#username").val();
+        var password = $("#pwd").val();
+        var url = $("#url").val();
+        $.post('',{username:username,url:url,pwd:password,code:tncode._mark_offset},function (res) {
+            if(res.code=='1'){
+                window.location.href='{:url("store/user/index")}';
+            }else{
+                layer.msg(res.msg,{icon:5,time:1500});
+            }
+        })
+    });
+</script>
+</body>
+</html>

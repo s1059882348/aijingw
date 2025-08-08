@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>安全中心-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .c-0ab{
+            color: #0ab1ff;
+        }
+        .rm_div .layui-card-header{
+            margin-bottom: 10px;
+        }
+        .get_code1{
+            cursor: pointer;
+        }
+        .d-none{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">换绑手机号</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">当前手机号</label>
+                <div class="layui-input-inline">
+                    <input type="text"  value="{$tel|hidecard=###,2}" disabled  autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">验证码</label>
+                <div class="layui-input-inline">
+                    <input type="number"  value="" name="code" id="code" placeholder="当前手机号的验证码" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid get_code1" id="get_sms_code">获取验证码</div>
+                <div class="layui-form-mid d-none" id="get_sms_codes">重发60秒</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">新手机号</label>
+                <div class="layui-input-inline">
+                    <input type="text"   name="new_tel" placeholder="新手机号" id="new_tel" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">新验证码</label>
+                <div class="layui-input-inline">
+                    <input type="number"  name="new_code" id="new_code"  placeholder="新手机号的验证码" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid get_code1" id="get_sms_code1">获取验证码</div>
+                <div class="layui-form-mid d-none" id="get_sms_code1s">重发60秒</div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">修改密码</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">请输入当前密码</label>
+                <div class="layui-input-inline">
+                    <input type="password" name="pwd" placeholder="当前密码"  autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <label class="layui-form-label">新密码</label>
+                <div class="layui-input-inline">
+                    <input type="password" name="new_pwd" placeholder="新密码"  autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">确认新密码</label>
+                <div class="layui-input-inline">
+                    <input type="password" name="new_pwd1" placeholder="新密码"  autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form2">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.02"></script>
+<script>
+    var m = /^1[3456789]\d{9}$/;
+    $("#get_sms_code").click(function () {
+        get_sms_code('',"{:url('store/sms/send')}","safe1");
+    })
+    $("#get_sms_code1").click(function () {
+        var mobile = $("#new_tel").val();
+        if(!m.test(mobile)){
+            layer.msg('手机号格式不正确',{icon:5,time:2000})
+            return;
+        }
+        get_sms_code1(mobile,"{:url('store/sms/send')}","safe2");
+    })
+    layui.use('form', function(){
+        var form = layui.form;
+        form.render(); //更新全部
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/index/safe")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+        form.on('submit(form2)', function(data){
+            if(data.field.new_pwd !=data.field.new_pwd1){
+                layer.msg('新密码和确认密码不一致',{icon:5})
+                return false;
+            }
+            $.post('{:url("store/index/safe1")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+
+    });
+
+</script>
+</body>
+</html>

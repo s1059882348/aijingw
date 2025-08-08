@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>产品展示_{$site.name}成人体验馆加盟开店</title>
+    <meta name="description" content="{$site.name}成人体验馆加盟开店，涉及七大开店法宝，帮助用户选店审核，原创设计，精选商品，安全保障，双重盈利，区域保护，督导维护。为您提供一站式成人用品体验店加盟服务。" />
+    <meta name="keywords" content="成人体验馆店面" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    {include file="common/meta" /}
+    <style>
+        .product_type{
+            display: flex;
+            line-height: 40px;
+            margin-top: 10px;
+        }
+        .product_type a{
+            flex: 1;
+            text-align: center;
+        }
+        .layer-photos-demo img{
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="page-group">
+    <div class="page page-current">
+        {include file="common/sidenav"/}
+        <!-- 这里是页面内容区 -->
+        <div class="content">
+            {include file="common/nav1"/}
+            <div class="product_type">
+                <a href="{:url('m/product/index')}">全部</a>
+                {volist name='ProductTypeList' id="ProductTypeVo"}
+                <a href="{:url('m/product/index',['type_id'=>$key])}">{$ProductTypeVo.type_name}</a>
+                {/volist}
+            </div>
+            <div class="layer-photos-demo">
+                {volist name='list' id='vo'}
+                <div>
+                    <p>
+                        <a href="{:url('m/product/product_show',['id'=>$vo.id])}" external rel="nofollow">
+                            <img src="{$vo.product_img}" alt="{$vo.product_name}">
+                        </a>
+                    </p>
+                    <p class="p2"><a href="{:url('m/product/product_show',['id'=>$vo.id])}" external>{$vo.product_name}</a></p>
+                </div>
+                {/volist}
+            </div>
+
+        </div>
+    </div>
+</div>
+{include file="common/left"/}
+{include file="common/footer"/}
+<script>
+    $.init();
+
+</script>
+
+</body>
+</html>

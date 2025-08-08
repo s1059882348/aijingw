@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>提现信息-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .c-0ab{
+            color: #0ab1ff;
+        }
+        .rm_div .layui-card-header{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="" method="post">
+            <div class="layui-card-header">提现信息</div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">收款人</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="bank_name" id="bank_name" value="{$StoreBankRes.bank_name}" required  lay-verify="required" placeholder="请输入收款人" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">银行卡号</label>
+                <div class="layui-input-inline">
+                    <input type="number" name="bank_num" id="bank_num" value="{$StoreBankRes.bank_num}" required  lay-verify="required" placeholder="请输入收款人-银行卡号" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">银行名称</label>
+                <div class="layui-input-inline">
+                    <select name="bank_type"  id="bank_type" lay-verify="required">
+                        <option value="">请选择</option>
+                        {volist name='bank_type_arr' id='bank_type_arr_vo'}
+                        <option value="{$key}" {eq name="StoreBankRes.bank_type" value="$key"}selected{/eq}>{$bank_type_arr_vo}</option>
+                        {/volist}
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">支行地址</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="bank_other" id="bank_other" value="{$StoreBankRes.bank_other}" required  lay-verify="required" placeholder="请输入收款人-支行地址" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.render();
+        form.on('submit(form1)', function(data){
+            $.post('{:url("store/bank/set_bank")}',data.field,function (res) {
+                if(res.code==1){
+                    layer.msg(res.msg,{icon:6,time:1500},function () {
+                        location.reload();
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5})
+                }
+            });
+            return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。
+        });
+    });
+</script>
+</body>
+</html>

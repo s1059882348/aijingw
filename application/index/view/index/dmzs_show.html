@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>{$row.dmzs_name}-{$site.name}成人体验馆加盟</title>
+    <meta name="keywords" content="{$row.keyword}" />
+    <meta name="description" content="{$row.description}" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/news.css?v=1.024" />
+    <style>
+        .news_content img{width: 600px;height: auto;text-align: center}
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.news_img}"/>
+</div>
+<div class="news_list">
+    <div class="news_left">
+        <div class="d_left">
+            <p class="p1">案例</p>
+            <ul>
+                {volist name='DmzsInfo4' id='DmzsInfo4Vo'}
+                <li><a href="{:url('index/index/dmzs_show',['id'=>$DmzsInfo4Vo.id])}">{$DmzsInfo4Vo.dmzs_name}</a></li>
+                {/volist}
+            </ul>
+        </div>
+    </div>
+    <div class="news_right">
+        <div class="d_top">
+            <h1>案例分享</h1>
+            <span>
+                <a href="/">主页</a>
+                <i class="layui-icon layui-icon-right"></i>
+                <a href="{:url('index/index/dmzs')}">案例分享</a>
+            </span>
+        </div>
+        <div class="news_content">
+            <p style="text-align: center;margin-bottom: 10px">{$row.dmzs_name}</p>
+            {$row.content}
+        </div>
+
+    </div>
+    <div style="clear: both"></div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

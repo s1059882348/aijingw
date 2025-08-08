@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>订单-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <style>
+        .user_right {
+            padding-left: 460px;
+            padding-top: 100px;
+            display: inline-block;
+        }
+        .layui-form{
+            width: 1000px;
+        }
+        .rm_div .layui-form-label{
+            width: 150px;
+        }
+        .rm_div .layui-input-inline{
+            width: 450px;
+        }
+        .goods_img{
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form rm_div" action="{:url('store/order/operation')}" method="post">
+            <input type="hidden" value="{$Request.get.id}" name="id" autocomplete="off" class="layui-input layui-disabled">
+            <div class="layui-form-item">
+                <label class="layui-form-label">商品名称</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.goods_name}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">商品主图</label>
+                <div class="layui-input-inline">
+                    <img src="{$info.goods_img}" class="goods_img">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">用户手机号</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.mobile}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">收货信息</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.address_name}，{$info.address_tel}，{$info.address_city}{$info.address_other}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁押金</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.lease_deposit}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁金额</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.lease_amounts}" disabled  autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">运费</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.freight}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁天数</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.lease_days}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">状态</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$order_status[$info['status']]}" disabled  autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁开始时间</label>
+                <div class="layui-input-inline">
+                    {eq name="info.status" value="2"}
+                    <input type="text" class="layui-input" id="time_start" name="time_start">
+                    {else/}
+                    <input type="text" value="{eq name='info.time_start' value='0'}--{else/}{$info.time_start|date='Y-m-d H:i:s',###}{/eq}" disabled  lay-verify="required" autocomplete="off" class="layui-input layui-disabled">
+                    {/eq}
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">租赁到期时间</label>
+                <div class="layui-input-inline">
+                    {eq name="info.status" value="2"}
+                    <input type="text" class="layui-input" id="time_end" name="time_end">
+                    {else/}
+                    <input type="text" value="{eq name='info.time_end' value='0'}--{else/}{$info.time_end|date='Y-m-d H:i:s',###}{/eq}" disabled  lay-verify="required" autocomplete="off" class="layui-input layui-disabled">
+                    {/eq}
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">订单编号</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{$info.order_num}" disabled   autocomplete="off" class="layui-input layui-disabled">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">物流单号</label>
+                <div class="layui-input-inline">
+                    {in name="info.status" value="1,2"}
+                    <input type="text" value="{$info.express_num}" name="express_num" autocomplete="off" class="layui-input">
+                    {else/}
+                    <input type="text" value="{$info.express_num}" disabled  lay-verify="required" autocomplete="off" class="layui-input layui-disabled">
+                    {/in}
+                </div>
+            </div>
+            {in name="info.status" value="4,5,6,8"}
+            <div class="layui-form-item">
+                <label class="layui-form-label">可退押金</label>
+                <div class="layui-input-inline">
+                    <input type="text" value="{:getFloatValue($info['lease_deposit']-$info['overdue_amount'],2)}" name="refundable_deposit"  autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            {/in}
+            <div class="layui-form-item">
+                <label class="layui-form-label">变更状态</label>
+                <div class="layui-input-inline">
+                    {switch name="info.status" }
+                    {case value="1"}
+                        <input type="radio" name="status" value="2" title="{$order_status[2]}" checked>
+                        <input type="radio" name="status" value="3" title="{$order_status[3]}">
+                    {/case}
+                    {case value="2"}
+                        <input type="radio" name="status" value="4" title="{$order_status[4]}">
+                    {/case}
+                    {case value="4|5|6"}
+                        <input type="radio" name="status" value="7" title="确认归还-{$order_status[10]}">
+                    {/case}
+                    {default /}
+                    <input type="text" value="无需变更" disabled  lay-verify="required" autocomplete="off" class="layui-input layui-disabled">
+                    {/switch}
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block" style="margin-top: 30px">
+                    {in name="info.status" value="1,2,4,5,6"}
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    {else/}
+                    <a class="layui-btn" href="javascript:history.back(-1)">返回</a>
+                    {/in}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/ui/js/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.01"></script>
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    var day = '{$info.lease_days}'
+    function timestampToTime(timestamp) {
+        var date = new Date(timestamp);//时间戳为10位需*1000，时间戳为13位的话不需乘1000
+        var Y = date.getFullYear() + '-';
+        var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+        var D = date.getDate() + ' ';
+        return Y + M + D ;
+    }
+    layui.use('laydate', function(){
+        var laydate = layui.laydate;
+        //执行一个laydate实例
+        laydate.render({
+            elem: '#time_start' //指定元素
+            ,type: 'date'
+            ,done: function(value, date, endDate){
+                var dates = new Date(value)
+                var times=dates.getTime()+86400*1000*parseInt(day)
+                $("#time_end").val(timestampToTime(times))
+            }
+        });
+        laydate.render({
+            elem: '#time_end' //指定元素
+            ,type: 'date'
+            ,done: function(value, date, endDate){
+                var dates = new Date(value)
+                var times=dates.getTime()-86400*1000*parseInt(day)
+                $("#time_start").val(timestampToTime(times))
+            }
+        });
+    });
+    layui.use('form', function(){
+        var form = layui.form;
+        form.render(); //更新全部
+        form.on('submit(form1)', function(data){
+
+        });
+    });
+
+</script>
+</body>
+</html>

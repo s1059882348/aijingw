@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>{$tkd.title}</title>
+    <meta name="keywords" content="{$tkd.keywords}" />
+    <meta name="description" content="{$tkd.description}" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/news.css?v=1.025" />
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.news_img}"/>
+</div>
+<div class="news_list">
+    <div class="news_left">
+        <div class="d_left">
+            <p class="p1">最新文章</p>
+            <ul>
+                {volist name='newList' id='newListVo'}
+                <li><a href="{:url('index/news/show',['id'=>$newListVo.id])}">{$newListVo.title}</a></li>
+                {/volist}
+            </ul>
+        </div>
+        <div class="d_left">
+            <p class="p1">热点文章</p>
+            <ul>
+                {volist name='clickList' id='clickListVo'}
+                <li><a href="{:url('index/news/show',['id'=>$clickListVo.id])}">{$clickListVo.title}</a></li>
+                {/volist}
+            </ul>
+        </div>
+    </div>
+    <div class="news_right">
+        <div class="d_top">
+            <h1>{$SeoKind1.name}</h1>
+            <span>
+                <a href="/">主页</a>
+                <i class="layui-icon layui-icon-right"></i>
+                <a href="{:url('index/news/news_list',['type'=>$SeoKind1['name_jc']])}">{$SeoKind1.name}</a>
+            </span>
+        </div>
+        <ul class="ul" id="list">
+            {include file="news/n_list" /}
+        </ul>
+        <div id="page" style="margin-top: 20px;"></div>
+    </div>
+    <div style="clear: both"></div>
+</div>
+{include file="common/footer"/}
+<script>
+    layui.use('laypage', function(){
+        var laypage = layui.laypage;
+        //执行一个laypage实例
+        laypage.render({
+            elem: 'page' //注意，这里的 test1 是 ID，不用加 # 号
+            ,count: '{$list->total()}' //数据总数，从服务端得到
+            ,jump: function(obj, first){
+                //obj包含了当前分页的所有参数，比如：
+                //首次不执行
+                if(!first){
+                    $.post('',{page:obj.curr,limit:obj.limit},function (r) {
+                        $("#list").html(r)
+                    });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>

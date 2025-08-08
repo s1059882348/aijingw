@@ -1,0 +1,30 @@
+.show_div{text-align: center;box-shadow: 0 8px 10px #CCC;}
+.gy_show{width: 1000px;margin:50px auto;min-height: 200px}
+.gy_show .d_left{display: inline-block;text-align: center;width: 230px;}
+.gy_show .d_left p{line-height: 40px;border-bottom: 1px solid #e3167b;background-color: #fbfbfb;font-size: 13px;font-weight: bold;padding: 0 15px}
+.gy_show .d_left p:last-child{border-bottom:0;}
+.gy_show .d_left p i{float: left;}
+.gy_show .d_left p a{color: #666;margin-right: 15px}
+.gy_show .d_left .jb{
+    background: -moz-linear-gradient(bottom, #fff 0%, #e8e8e8 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#fff), color-stop(100%,#e8e8e8));
+    background: -webkit-linear-gradient(bottom, #fff 0%,#e8e8e8 100%);
+    background: -o-linear-gradient(bottom, #fff 0%,#e8e8e8 100%);
+    background: -ms-linear-gradient(bottom, #fff 0%,#e8e8e8 100%);
+    background: linear-gradient(to bottom, #fff 0%,#e8e8e8 100%);
+}
+.gy_show .d_left .p1{line-height: 55px;border-top-right-radius: 10px;border-top-left-radius: 10px;background-color: #e3167b;font-size: 18px;font-weight: bold;color: #fff}
+.gy_show .d_left .jb:hover{border-bottom:0;}
+.gy_show .d_left .jb:hover a{color:  #e3167b}
+.gy_show .d_left .curr a{color:  #e3167b}
+.gy_show .d_left .curr i,.jb:hover i{
+    transform:rotate(90deg);
+    -ms-transform:rotate(90deg); 	/* IE 9 */
+    -moz-transform:rotate(90deg); 	/* Firefox */
+    -webkit-transform:rotate(90deg); /* Safari 和 Chrome */
+    -o-transform:rotate(90deg); 	/* Opera */
+}
+.gy_show .d_right{display: inline-block;margin-left: 30px;vertical-align: top;width: 700px}
+.gy_show .d_right .d_top{background-color: #e3e3e3;line-height: 48px;padding: 0 10px;margin-bottom: 20px}
+.gy_show .d_right .d_top h1{font-size: 15px;font-weight: bold;display: inline-block}
+.gy_show .d_right .d_top span{float: right;}

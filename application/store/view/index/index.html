@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>店铺基本信息补充-{$site.name}</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="/ui/layui/css/layui.css">
+    <link rel="stylesheet" href="/ui/css/store.css">
+    <style>
+        .fukuan{
+            margin-top: 150px;
+        }
+        .layui-input-inline,.layui-input{min-width: 350px}
+        .get_code span{cursor: pointer}
+        .get_code span:last-child{cursor: wait}
+        .w-200{min-width: 100px;display: inline-block;width: 100px;margin-right: 10px;margin-bottom: 10px}
+        .md_imgs_div img{width: 80px}
+    </style>
+    <script src="/ui/js/jquery-1.7.2.min.js"></script>
+</head>
+<body>
+{include file="common/sidenav" /}
+<div>
+    {include file="common/left" /}
+    <div class="user_right">
+        <form class="layui-form fukuan" action="">
+            <div class="layui-form-item">
+                <label class="layui-form-label">店铺名称</label>
+                <div class="layui-input-inline">
+                    <input type="text" disabled  lay-verify="required" value="{$store_name}" autocomplete="off" class="layui-input layui-disabled">
+                </div>
+                <div class="layui-form-mid layui-word-aux" >如有问题联系管理员修改</div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">店铺地址</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="address" required id="address" lay-verify="required" placeholder="请输入店铺地址" value="{$StoreInfoRes.address}" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux" id="address_msg"></div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">联系电话</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="tel" required id="tel" lay-verify="required" placeholder="请输入联系电话" value="{$StoreInfoRes.tel}" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux" id="tel_msg"></div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">微信号</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="wx_num" required id="wx_num" lay-verify="required" placeholder="请输入微信号" value="{$StoreInfoRes.wx_num}" autocomplete="off" class="layui-input">
+                </div>
+                <div class="layui-form-mid layui-word-aux" id="wx_num_msg"></div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">营业状态</label>
+                <div class="layui-input-block">
+                    <input type="radio" name="md_status" value="0" title="营业中" {eq name="StoreInfoRes.md_status" value="0"}checked{/eq}>
+                    <input type="radio" name="md_status" value="1" title="暂停营业" {eq name="StoreInfoRes.md_status" value="1"}checked{/eq}>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">门店招牌图(675*280)</label>
+                <div class="layui-input-inline">
+                    <input type="hidden" name="md_img" value="{$StoreInfoRes.md_img}" id="md_img1" class="layui-input">
+                    <button type="button" class="layui-btn" id="md_img">
+                        <i class="layui-icon">&#xe67c;</i>上传招牌图
+                    </button>
+                </div>
+                <img src="{$StoreInfoRes.md_img}" id="md_img_url" style="width: 80px;"/>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">门店内页图(750*400)</label>
+                <div class="layui-input-inline">
+                    <input type="hidden" name="md_imgs" value="{$StoreInfoRes.md_imgs1}" id="md_imgs1" class="layui-input">
+                    <button type="button" class="layui-btn" id="md_imgs">
+                        <i class="layui-icon">&#xe67c;</i>上传内页图
+                    </button>
+                </div>
+                <div class="md_imgs_div" id="md_imgs_div">
+                    {volist name='StoreInfoRes.md_imgs' id='md_imgs_vo'}
+                    <img src="{$md_imgs_vo}" />
+                    {/volist}
+                </div>
+            </div>
+            {include file="index/qqmap" /}
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn" lay-submit lay-filter="form1">立即提交</button>
+                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script type="text/javascript" src="/ui/layui/layui.js"></script>
+<script type="text/javascript" src="/ui/js/djs.js?v=1.01"></script>
+<script>
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+    layui.use('upload', function(){
+        var upload = layui.upload;
+        //执行实例
+        var uploadInst = upload.render({
+            elem: '#md_img' //绑定元素
+            ,url: '{:url("store/index/upload")}' //上传接口
+            ,done: function(res){
+                //上传完毕回调
+                console.log(res)
+                $("#md_img_url").attr('src',res.data.url).show()
+                $("#md_img1").val(res.data.url)
+            }
+            ,error: function(){
+                //请求异常回调
+            }
+        });
+        var md_imgs_arr = [];
+        upload.render({
+            elem: '#md_imgs' //绑定元素
+            ,multiple: true //多文件
+            ,url: '{:url("store/index/upload")}' //上传接口
+            ,allDone: function(obj){ //当文件全部被提交后，才触发
+                $("#md_imgs1").val(md_imgs_arr.join(','))
+                $("#md_imgs_div").html('')
+                for (var value of md_imgs_arr) {
+                    $("#md_imgs_div").append("<img src='"+value+"'/>");
+                }
+            }
+            ,done: function(res){ //每个文件提交一次触发一次。详见“请求成功的回调”
+                console.log(res);
+                md_imgs_arr.push(res.data.url);
+            }
+        });
+    });
+
+    var tt = false;
+    layui.use('form', function(){
+        var form = layui.form;
+        //监听提交
+        form.on('submit(form1)', function(data){
+            if(tt){
+                layer.msg('网络较慢,请等待',{icon:5,time:2000})
+                return false;
+            }
+            tt = true;
+            $.post('{:url("store/index/index")}',data.field,function (res) {
+                if(res.code=='1'){
+                    layer.msg(res.msg,{icon:6,time:2000},function () {
+                        location.reload()
+                    })
+                }else{
+                    layer.msg(res.msg,{icon:5,time:2000})
+                    tt = false
+                }
+            });
+            return false;
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>{$tkd.title}</title>
+    <meta name="keywords" content="{$tkd.keywords}" />
+    <meta name="description" content="{$tkd.description}" />
+    {include file="common/meta" /}
+    <link rel="stylesheet" href="/ui/css/show.css?v=1.023" />
+</head>
+<body>
+{include file="common/sidenav" /}
+<div class="show_div">
+    <img src="{$site.gy_img}"/>
+</div>
+<div class="gy_show">
+    <div class="d_left">
+        <p class="p1">关于{$site.name}</p>
+        <p class="jb {eq name='SeoKind1.id' value='2'}curr{/eq}"><a href="{:url('index/gy/show',['type'=>'gywm'])}"><i class="layui-icon layui-icon-triangle-r"></i>公司简介</a></p>
+        <p  style="display: none" class="jb {eq name='SeoKind1.id' value='3'}curr{/eq}"><a href="{:url('index/gy/show',['type'=>'qywh'])}"><i class="layui-icon layui-icon-triangle-r"></i>企业文化</a></p>
+        <p class="jb {eq name='SeoKind1.id' value='4'}curr{/eq}"><a href="{:url('index/gy/show',['type'=>'youshi'])}"><i class="layui-icon layui-icon-triangle-r"></i>{$site.name}优势</a></p>
+        <p class="jb {eq name='SeoKind1.id' value='5'}curr{/eq}"><a href="{:url('index/gy/show',['type'=>'lxwm'])}"><i class="layui-icon layui-icon-triangle-r"></i>联系我们</a></p>
+    </div>
+    <div class="d_right">
+        <div class="d_top">
+            <h1>{$info.title}</h1>
+            <span>
+                <a href="/">首页</a>
+                <i class="layui-icon layui-icon-right"></i>
+                <a href="{:url('index/gy/show',['type'=>'gywm'])}">关于</a>
+                <i class="layui-icon layui-icon-right"></i>
+                <a href="{:url('index/gy/show',['type'=>$SeoKind1['name_jc']])}">{$info.title}</a>
+            </span>
+        </div>
+        <div>{$info.seo_content}</div>
+    </div>
+</div>
+{include file="common/footer"/}
+</body>
+</html>

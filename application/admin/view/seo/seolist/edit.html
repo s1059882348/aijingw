@@ -1,0 +1,97 @@
+<style>
+    #content{display: inline-block;}
+    .label_dl .curr {
+        background-color: #88acee;
+        color: #fff;
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 5px;
+        margin-top: 5px;
+        cursor: pointer;
+    }
+    .label_dl .label_span {
+        display: inline-block;
+        padding: 2px 8px;
+        background-color: #eee;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+</style>
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-title" data-rule="required" class="form-control form-control" name="row[title]" type="text" value="{$row.title}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_keyword')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-seo_keyword" data-rule="required" class="form-control form-control" name="row[seo_keyword]" type="text" value="{$row.seo_keyword}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">选择标签:</label>
+        <div class="col-xs-12 col-sm-8 label_dl">
+            {volist name='SeoLabellist' id='SeoLabel_vo'}
+            {empty name='SeoLabelAssoc_label_id'}
+            <span class="label_span" data="{$SeoLabel_vo.id}">{$SeoLabel_vo.name}</span>
+            {else/}
+            {in name="SeoLabel_vo.id" value="$SeoLabelAssoc_label_id"}
+            <span class="curr" data="{$SeoLabel_vo.id}">{$SeoLabel_vo.name}</span>
+            {else/}
+            <span class="label_span" data="{$SeoLabel_vo.id}">{$SeoLabel_vo.name}</span>
+            {/in}
+            {/empty}
+            {/volist}
+        </div>
+        <input type="hidden" value="{$SeoLabelAssoc_label_id}" name="label_id_data" id="label_id_data"/>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Type_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_select('row[type_id]', $kindgroup, $type_id, ['class'=>'form-control', 'data-rule'=>'required'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Sort_order')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-sort_order" data-rule="required" class="form-control form-control" name="row[sort_order]" type="number" value="0">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_writer')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-seo_writer" data-rule="required" class="form-control form-control" name="row[seo_writer]" type="text" value="{$row.seo_writer}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_img')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-seo_img" data-rule="required" class="form-control form-control" size="50" name="row[seo_img]" type="text" value="{$row.seo_img}">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-image" class="btn btn-danger plupload" data-input-id="c-seo_img" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="false" data-preview-id="p-image"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-image" class="btn btn-primary fachoose" data-input-id="c-seo_img" data-mimetype="image/*" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-seo_img"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-image"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Seo_content')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-seo_content" data-rule="required" class="form-control  form-control editor" rows="5" name="row[seo_content]" cols="50">{$row.seo_content}</textarea>
+        </div>
+    </div>
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

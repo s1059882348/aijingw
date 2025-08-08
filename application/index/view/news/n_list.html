@@ -1,0 +1,18 @@
+{volist name='list' id='vo'}
+<li>
+    <div class="div1">
+        <b>DATE</b>
+        <p class="p1">{$vo.create_time|date='Y',###}</p>
+        <p class="p2">{$vo.create_time|date='m-d',###}</p>
+    </div>
+    <div class="div2">
+        {eq name='$vo.type_id' value='10'}
+        <p class="title"><i class="layui-icon layui-icon-read"></i><a href="{:url('index/news/show1',['id'=>$vo.id])}">{$vo.title}</a></p>
+        <p class="content">{$vo.seo_content|strip_tags|mb_substr=###,0,88,'utf-8'}..<a href="{:url('index/news/show1',['id'=>$vo.id])}">[阅读全文]</a></p>
+        {else/}
+        <p class="title"><i class="layui-icon layui-icon-read"></i><a href="{:url('index/news/show',['id'=>$vo.id])}">{$vo.title}</a></p>
+        <p class="content">{$vo.seo_content|strip_tags|mb_substr=###,0,88,'utf-8'}..<a href="{:url('index/news/show',['id'=>$vo.id])}">[阅读全文]</a></p>
+        {/eq}
+    </div>
+</li>
+{/volist}
